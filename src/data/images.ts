@@ -13,7 +13,7 @@ export const HERO_IMAGES = [
 ]
 
 export const SERVICE_IMAGES: Record<string, string> = {
-  "branding-rebranding": `${UP}/2025/07/Hero-1.webp`,
+  "branding-rebranding": `${UP}/2022/10/Hive-1.jpg`,
   "graphic-design": `${UP}/2025/05/66e06797ebc9fceb7e917e35_6655f4bd007e9f8ab96a885d_1-20-most-popular-graphic-design-services-in-2024.jpeg`,
   "multimedia-content-creation": `${UP}/2025/06/istockphoto-1248161270-612x612-1.webp`,
   "website-development-seo": `${UP}/2024/03/markus-spiske-FXFz-sW0uwo-unsplash-scaled.jpg`,
@@ -22,23 +22,23 @@ export const SERVICE_IMAGES: Record<string, string> = {
 }
 
 export const SERVICE_IMAGES_2: Record<string, string> = {
-  "branding-rebranding": `${UP}/2025/07/Hero-3.webp`,
+  "branding-rebranding": `${UP}/2024/03/Frame-1.png`,
   "graphic-design": `${UP}/2024/03/Frame-1.png`,
   "multimedia-content-creation": `${UP}/2025/06/Video-Editing.webp`,
-  "website-development-seo": `${UP}/2022/10/illustration10_29-530x400.png`,
-  "social-media-marketing": `${UP}/2022/10/illustration927.png`,
+  "website-development-seo": `${UP}/2024/03/glenn-carstens-peters-P1qyEf1g0HU-unsplash-scaled.jpg`,
+  "social-media-marketing": `${UP}/2025/06/istockphoto-1492180527-612x612-1.webp`,
   "paid-advertising-services": `${UP}/2025/06/360_F_703299039_e5C5705RGGPPV5NPWNYDQhfJ24UHreQt.webp`,
 }
 
 export const ABOUT_IMAGES = {
-  intro: `${UP}/2022/10/illustration3.png`,
-  goals: `${UP}/2022/10/illustration1.png`,
-  uniqueness: `${UP}/2022/10/illustration10_29-530x400.png`,
-  journey: `${UP}/2022/10/slide12_01.png`,
+  intro: `${UP}/2024/04/MarkiP-CP-2-e1712492834903.png`,
+  goals: `${UP}/2024/03/glenn-carstens-peters-P1qyEf1g0HU-unsplash-scaled.jpg`,
+  uniqueness: `${UP}/2024/03/raul-gomez-Qiy1jeG9m-o-unsplash-scaled.jpg`,
+  journey: `${UP}/2022/01/slider-pic-2a.jpg`,
   home: `${UP}/2024/04/MarkiP-CP-2-e1712492834903.png`,
 }
 
-export const CASE_IMAGE = `${UP}/2022/09/121.png`
+export const CASE_IMAGE = `${UP}/2022/09/2.png`
 export const KIDDIE_IMAGE = `${UP}/2025/07/kiddie-salon-5-768x768-1.jpg`
 
 export const CLIENT_LOGOS: { name: string; src: string }[] = [
@@ -62,24 +62,11 @@ export const CLIENT_LOGOS: { name: string; src: string }[] = [
 export const LOGO_PORTFOLIO: { name: string; src: string }[] = [
   { name: "Stitching Mom", src: `${UP}/2022/09/MIP-Logo-Designing1.jpg` },
   { name: "Hive", src: `${UP}/2022/10/Hive-1.jpg` },
-  { name: "YapPay", src: `${UP}/2022/10/YapPay-1.jpg` },
   { name: "Skins", src: `${UP}/2022/10/Skins-1.jpg` },
-  { name: "Pizza Hut", src: `${UP}/2022/10/Pizza-Hut-1.jpg` },
   { name: "Transit", src: `${UP}/2022/10/Transit-1.jpg` },
-  { name: "Spawts", src: `${UP}/2022/10/Spawts-1.jpg` },
   { name: "41 Acres", src: `${UP}/2022/10/41-Acres-1.jpg` },
   { name: "North Mech", src: `${UP}/2022/09/North-Mech.jpg` },
   { name: "Movers", src: `${UP}/2022/09/Movers.jpg` },
-  { name: "Fabulous Homes", src: `${UP}/2022/10/Fabulous-Homes-1.jpg` },
-  { name: "Royal Catering", src: `${UP}/2022/10/Royal-Catering-1.jpg` },
-  { name: "NEXA", src: `${UP}/2022/10/NEXA-1.jpg` },
-  { name: "GEMS", src: `${UP}/2022/10/GEMS-1.jpg` },
-  { name: "Utopia", src: `${UP}/2022/10/Utopia-1.jpg` },
-  { name: "3S Real Estate", src: `${UP}/2022/10/3S-Real-Estate-1.jpg` },
-  { name: "Sabiha", src: `${UP}/2022/10/Sabiha-1.jpg` },
-  { name: "FabyLand", src: `${UP}/2022/10/FabyLand-1.jpg` },
-  { name: "1XL", src: `${UP}/2022/10/1XL-1.jpg` },
-  { name: "Al Murooj", src: `${UP}/2022/10/Al-Murooj-1.jpg` },
   { name: "HashVerse", src: `${UP}/2022/10/HashVerse-1.jpg` },
 ]
 
