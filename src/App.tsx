@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react"
 import { LOGO_FULL } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY_LIGHT, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -464,7 +464,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
   )
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-10">
-      <div className="rounded-[2.5rem] bg-[#0b0814] px-6 py-14 text-white sm:px-10 [&_.text-muted-foreground]:text-white/60">
+      <div className="rounded-[2.5rem] border border-border bg-white px-6 py-14 text-[#171221] shadow-xl shadow-brand/10 sm:px-10 [&_.text-muted-foreground]:text-[#5b5470]">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
@@ -478,13 +478,13 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
         <div className="rv relative mx-auto w-full max-w-sm">
           <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
           <img
-            src={IMG_WHY}
+            src={IMG_WHY_LIGHT}
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
             loading="lazy"
             className="relative aspect-square w-full object-cover"
             style={{
-              maskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
-              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
+              maskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 76%)",
+              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 76%)",
             }}
           />
           <span aria-hidden className="pixel-drift absolute -start-2 top-10 h-3 w-3 bg-brand shadow-[0_0_20px_var(--glow)]" />
