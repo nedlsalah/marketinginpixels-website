@@ -57,7 +57,6 @@ import {
 import {
   AVATARS,
   CLIENT_LOGOS,
-  KIDDIE_IMAGE,
   LOGO_PORTFOLIO,
 } from "./data/images"
 import { ABOUT_STATS, ARTICLES, SERVICE_STATS } from "./data/pages"
@@ -817,7 +816,6 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
     { id: "all", label: { en: "All work", ar: "كل الأعمال" } },
     { id: "logos", label: { en: "Logo design", ar: "تصميم الشعار" } },
     { id: "clients", label: { en: "Our clientele", ar: "عملاؤنا" } },
-    { id: "cases", label: { en: "Case studies", ar: "دراسات الحالة" } },
   ] as const
   const [cat, setCat] = useState<(typeof cats)[number]["id"]>("all")
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -825,7 +823,6 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   const items: (LightboxItem & { cat: string; contain?: boolean })[] = [
     ...LOGO_PORTFOLIO.map((x) => ({ ...x, cat: "logos" })),
     ...CLIENT_LOGOS.map((x) => ({ ...x, cat: "clients", contain: true })),
-    { name: "Kiddie Express, Dubai", src: KIDDIE_IMAGE, cat: "cases" },
   ]
   const unique = items.filter((x, i) => items.findIndex((y) => y.src === x.src) === i)
   const shown = cat === "all" ? unique : unique.filter((x) => x.cat === cat)
