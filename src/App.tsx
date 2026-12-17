@@ -27,8 +27,8 @@ import {
   Target,
   X,
 } from "lucide-react"
-import { LOGO_FULL, LOGO_ICON } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_WHY_LIGHT, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { LOGO_FULL } from "./assets/logo"
+import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -463,7 +463,8 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-20">
+    <section className="mx-auto w-full max-w-6xl px-5 py-10">
+      <div className="rounded-[2.5rem] bg-[#0b0814] px-6 py-14 text-white sm:px-10 [&_.text-muted-foreground]:text-white/60">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
@@ -477,21 +478,10 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
         <div className="rv relative mx-auto w-full max-w-sm">
           <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
           <img
-            src={IMG_WHY_LIGHT}
+            src={IMG_WHY}
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
             loading="lazy"
-            className="relative aspect-square w-full object-cover dark:hidden"
-            style={{
-              maskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 74%)",
-              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 74%)",
-            }}
-          />
-          <img
-            src={IMG_WHY}
-            alt=""
-            aria-hidden
-            loading="lazy"
-            className="relative hidden aspect-square w-full object-cover dark:block"
+            className="relative aspect-square w-full object-cover"
             style={{
               maskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
               WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
@@ -501,6 +491,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
           <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
         </div>
         {side(points.slice(3), "start")}
+      </div>
       </div>
     </section>
   )
@@ -1559,7 +1550,6 @@ export default function App() {
         </div>
         <div className="border-t border-border">
           <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-5 py-5 text-sm text-muted-foreground">
-            <img src={LOGO_ICON} alt="" aria-hidden className="h-5 w-auto" />
             © 2026 Marketing in Pixels. {t(UI.rights)}
           </p>
         </div>
