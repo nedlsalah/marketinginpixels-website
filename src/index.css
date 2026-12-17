@@ -1,0 +1,83 @@
+@import "./fonts.css";
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+
+:root,[data-theme=dark]{--background:#08070c;--foreground:#f6f4fb;--surface:#120e1d;--muted-foreground:#b3aac6;--border:rgba(246,244,251,.1);--accent:#a78bfa;--brand:#8b5cf6;--glow:rgba(139,92,246,.42)}
+[data-theme=light]{--background:#fbfaff;--foreground:#120e1d;--surface:#f0ebfb;--muted-foreground:#554e6b;--border:rgba(18,14,29,.1);--accent:#6d28d9;--brand:#8b5cf6;--glow:rgba(139,92,246,.22)}
+
+@theme inline{
+  --color-background:var(--background);--color-foreground:var(--foreground);--color-surface:var(--surface);
+  --color-muted-foreground:var(--muted-foreground);--color-border:var(--border);--color-accent:var(--accent);--color-brand:var(--brand);
+  --font-display:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-sans:"Geist","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth} /* section anchor offset: scroll-mt-24 on Section (fixed nav is 68px tall); no html scroll-padding, the two would stack */
+html,body{overflow-x:clip}img{max-width:100%}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Geist",system-ui,sans-serif}
+::selection{background:var(--brand);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
+.font-display{letter-spacing:-.03em}
+[dir=rtl] .font-display{letter-spacing:0}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.no-fx *,.no-fx *::before,.no-fx *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}} /* hero ping/bounce + reveal: no reduced-motion gate (owner requirement) */
+
+/* Floating WhatsApp button: pulsing green glow */
+.wa-glow{box-shadow:0 8px 28px rgba(37,211,102,.45)}
+
+/* Bulletproof marquees: plain CSS, exempt from .no-fx, no hover pause */
+.mq-viewport{overflow:hidden}
+.mq-track{display:flex;width:max-content;animation:mq-scroll var(--mq-duration,22s) linear infinite;will-change:transform}
+.mq-half{display:flex;align-items:center}
+@keyframes mq-scroll{to{transform:translateX(-50%)}}
+.no-fx .mq-track{animation:mq-scroll var(--mq-duration,22s) linear infinite!important}
+.tst-track{display:flex;width:max-content;will-change:transform}
+.tst-viewport{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tst-viewport.tst-dragging{cursor:grabbing}
+.tst-viewport img{-webkit-user-drag:none}
+/* Marquee + testimonial movement is always on: intentionally no prefers-reduced-motion gate */
+
+/* Hero orb: pure CSS gradients + transform float, no blur filters */
+.hero-glow{background:radial-gradient(circle,rgba(167,139,250,.30),rgba(139,92,246,.13) 45%,transparent 70%)}
+@keyframes orb-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* Scroll blur-up reveal (v17): tiny, library-free. Hidden state exists only
+   under html.rv-on (added by JS when IntersectionObserver is available);
+   .rv-in is added once on first intersection.
+   No JS / observer failure / fx-off => content is simply visible.
+   No prefers-reduced-motion gate (owner requirement, same as marquee). */
+.rv-on .rv{opacity:0;transform:translateY(12px);filter:blur(3px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),filter .45s cubic-bezier(.22,1,.36,1)}
+.rv-on .rv.rv-in{opacity:1;transform:none;filter:none}
+.no-fx .rv{opacity:1!important;transform:none!important;filter:none!important}
+/* Hero load-in stagger: pure CSS, runs at first paint, no JS/flash */
+.hero-rv{animation:hero-rv .6s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+@keyframes hero-rv{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* hero-rv: intentionally no prefers-reduced-motion gate (owner requirement) */
+
+/* Skill audit polish (v31): balanced headings, no orphan words, press feedback.
+   Transform-only, no layout cost, no visual redesign. */
+h1,h2,h3{text-wrap:balance}
+p,blockquote,figcaption{text-wrap:pretty}
+button:active,a:active{scale:.97}
+button,a{transition-property:color,background-color,border-color,opacity,transform,translate,scale,box-shadow;transition-duration:.18s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+
+/* Deep polish (v32): Impeccable/Hallmark/Unslop/Emil, no redesign.
+   Readable measure, calmer hovers, consistent focus, mobile rhythm. */
+body{line-height:1.55;text-rendering:optimizeLegibility}
+@media (max-width:640px){body{line-height:1.6}}
+a,button{-webkit-tap-highlight-color:transparent}
+figure img{user-select:none}
+.tst-viewport:focus-within{outline:2px solid var(--accent);outline-offset:4px;border-radius:1.5rem}
+
+/* v33 sequential skill passes: Frontend/Taste/UIUX/Hallmark/Unslop/Emil/GSAP-principles.
+   No GSAP/Three.js library (speed rule), no hero change. */
+figure{min-width:0}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+@media (hover:none){.group:hover img{transform:none}}
+
+/* v34 accessibility/frontend/security/performance/seo/impeccable-harden.
+   Forced-colors keeps focus and borders visible; no motion or hero change. */
+@media (forced-colors:active){:focus-visible{outline:2px solid Highlight}button,a{forced-color-adjust:auto}}
+input,select,textarea{font:inherit}
