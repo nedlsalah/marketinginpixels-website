@@ -18,6 +18,7 @@ export const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
 export type Service = {
+  slug: string
   icon: "branding" | "design" | "media" | "web" | "social" | "ads"
   title: Record<Lang, string>
   headline: Record<Lang, string>
@@ -27,6 +28,7 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
+    slug: "branding-rebranding",
     icon: "branding",
     title: { en: "Branding & Rebranding", ar: "الهوية البصرية وإعادة التموضع" },
     headline: { en: "Build a brand that stands out.", ar: "ابنِ علامة تبرز بين المنافسين." },
@@ -40,6 +42,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: "graphic-design",
     icon: "design",
     title: { en: "Graphic Design", ar: "التصميم الجرافيكي" },
     headline: { en: "Designs that speak for your brand.", ar: "تصاميم تتحدث باسم علامتك." },
@@ -53,6 +56,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: "multimedia-content-creation",
     icon: "media",
     title: { en: "Multimedia Content Creation", ar: "إنتاج المحتوى المرئي" },
     headline: { en: "Visual stories that sell.", ar: "قصص بصرية تبيع." },
@@ -66,6 +70,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: "website-development-seo",
     icon: "web",
     title: { en: "Website Development & SEO", ar: "تطوير المواقع وتحسين محركات البحث" },
     headline: { en: "Websites that work for you.", ar: "مواقع تعمل لصالحك." },
@@ -79,6 +84,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: "social-media-marketing",
     icon: "social",
     title: { en: "Social Media Marketing", ar: "التسويق عبر السوشيال ميديا" },
     headline: { en: "Social media that builds brands.", ar: "سوشيال ميديا تبني العلامات." },
@@ -92,6 +98,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: "paid-advertising-services",
     icon: "ads",
     title: { en: "Paid Advertising Services", ar: "خدمات الإعلانات المدفوعة" },
     headline: { en: "Designed for growth, not just clicks.", ar: "مصممة للنمو، لا للنقرات فقط." },
@@ -106,11 +113,11 @@ export const SERVICES: Service[] = [
   },
 ]
 
-export const STATS: { value: string; label: Record<Lang, string> }[] = [
-  { value: "85+", label: { en: "Happy clients", ar: "عميل سعيد" } },
-  { value: "11+", label: { en: "Expert professionals", ar: "خبيراً في الفريق" } },
-  { value: "4+", label: { en: "Years in operation", ar: "سنوات من العمل" } },
-  { value: "AED 650K+", label: { en: "Worth of ads managed", ar: "قيمة إعلانات مُدارة" } },
+export const STATS: { value: number; prefix?: string; suffix: string; label: Record<Lang, string> }[] = [
+  { value: 85, suffix: "+", label: { en: "Happy clients", ar: "عميل سعيد" } },
+  { value: 11, suffix: "+", label: { en: "Expert professionals", ar: "خبيراً في الفريق" } },
+  { value: 4, suffix: "+", label: { en: "Years in operation", ar: "سنوات من العمل" } },
+  { value: 650, prefix: "AED ", suffix: "K+", label: { en: "Worth of ads managed", ar: "قيمة إعلانات مُدارة" } },
 ]
 
 export const CLIENTELE = [
