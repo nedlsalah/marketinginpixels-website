@@ -222,9 +222,6 @@ function Section({
 function PageHero({
   title,
   sub,
-  image,
-  imageAlt,
-  visual,
   crumb,
 }: {
   title: string
@@ -235,30 +232,34 @@ function PageHero({
   crumb: string
 }) {
   return (
-    <section className="relative overflow-hidden px-5 pb-14 pt-36 sm:pt-40">
-      <div aria-hidden className="hero-glow pointer-events-none absolute -top-32 start-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full rtl:translate-x-1/2" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
-        <div>
-          <p className="hero-rv text-sm font-semibold uppercase tracking-wide text-accent">{crumb}</p>
-          <h1 className="hero-rv mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>
-            {title}
-          </h1>
-          {sub ? (
-            <p className="hero-rv mt-5 max-w-xl text-lg text-muted-foreground" style={{ "--d": "160ms" } as React.CSSProperties}>
-              {sub}
-            </p>
-          ) : null}
-        </div>
-        {visual ? (
-          <div className="hero-rv">{visual}</div>
-        ) : image ? (
-          <BlurImg
-            src={image}
-            alt={imageAlt ?? title}
-            eager
-            className="hero-rv aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20"
-          />
+    <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
+      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--surface) 0%, var(--background) 100%)" }} />
+      <div aria-hidden className="absolute inset-0 opacity-45" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 0%, black 0%, transparent 65%)", WebkitMaskImage: "radial-gradient(circle at 50% 0%, black 0%, transparent 65%)" }} />
+      <div aria-hidden className="hero-glow pointer-events-none absolute -top-40 start-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full rtl:translate-x-1/2" />
+      <span aria-hidden className="pixel-drift absolute start-[10%] top-[38%] hidden h-3 w-3 bg-brand shadow-[0_0_22px_var(--glow)] sm:block" />
+      <span aria-hidden className="pixel-float absolute end-[12%] top-[30%] hidden h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)] sm:block" />
+      <span aria-hidden className="pixel-float absolute bottom-[24%] start-[18%] hidden h-2 w-2 bg-accent sm:block" />
+      <span aria-hidden className="pixel-drift absolute bottom-[30%] end-[18%] hidden h-3.5 w-3.5 bg-brand/70 shadow-[0_0_22px_var(--glow)] sm:block" />
+      <div className="relative mx-auto max-w-3xl text-center">
+        <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
+          <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
+          {crumb}
+        </p>
+        <h1 className="hero-rv mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
+          {title}
+        </h1>
+        {sub ? (
+          <p className="hero-rv mx-auto mt-6 max-w-2xl text-lg text-muted-foreground" style={{ "--d": "160ms" } as React.CSSProperties}>
+            {sub}
+          </p>
         ) : null}
+        <div aria-hidden className="hero-rv mx-auto mt-9 flex items-center justify-center gap-1.5" style={{ "--d": "240ms" } as React.CSSProperties}>
+          <span className="h-1.5 w-3 bg-foreground/25" />
+          <span className="h-1.5 w-3 bg-foreground/25" />
+          <span className="h-1.5 w-10 bg-brand shadow-[0_0_14px_var(--glow)]" />
+          <span className="h-1.5 w-3 bg-foreground/25" />
+          <span className="h-1.5 w-3 bg-foreground/25" />
+        </div>
       </div>
     </section>
   )
@@ -303,15 +304,15 @@ function Clientele({ lang, t }: { lang: Lang; t: T }) {
         {CLIENT_LOGOS.map((logo) => (
           <li
             key={logo.name}
-            className="rv group flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="rv group flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-surface/60 px-4 py-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-lg dark:bg-white/5"
           >
             <img
               src={logo.src}
               alt={`${logo.name} logo`}
               loading="lazy"
-              className="h-14 w-full object-contain transition duration-300 group-hover:scale-105"
+              className="h-14 w-full object-contain transition duration-300 group-hover:scale-105 dark:brightness-0 dark:invert"
             />
-            <span className="text-center text-xs font-medium text-neutral-600">{logo.name}</span>
+            <span className="text-center text-xs font-medium text-muted-foreground">{logo.name}</span>
           </li>
         ))}
       </ul>
@@ -440,7 +441,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
   return (
     <>
-      <section className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-32">
+      <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
         <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(160deg, var(--background) 0%, var(--surface) 55%, var(--background) 100%)" }} />
         <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
         <span aria-hidden className="pixel-drift absolute start-[12%] top-[24%] h-3 w-3 bg-brand shadow-[0_0_22px_var(--glow)]" />
@@ -469,8 +470,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
               <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
             </a>
           </div>
-          <BlurImg src={IMG_STUDIO} alt="Marketing in Pixels studio" eager className="hero-rv mx-auto mt-12 aspect-[21/9] w-full max-w-4xl rounded-3xl border border-border shadow-2xl shadow-brand/20" />
-          <div className="hero-rv mt-8 flex items-center justify-center gap-2" style={{ "--d": "320ms" } as React.CSSProperties} aria-hidden>
+          <div className="hero-rv mt-10 flex items-center justify-center gap-2" style={{ "--d": "320ms" } as React.CSSProperties} aria-hidden>
             {SERVICES.map((s, i) => (
               <span key={s.slug} title={t(s.title)} className={cn("h-1.5 transition-all duration-500", i === heroIdx ? "w-8 bg-brand" : "w-3 bg-foreground/25")} />
             ))}
@@ -873,8 +873,8 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
               {item.contain ? (
-                <span className="flex aspect-square items-center justify-center bg-white p-6">
-                  <img src={item.src} alt={item.name} loading="lazy" className="max-h-full w-full object-contain transition duration-300 group-hover:scale-105" />
+                <span className="flex aspect-square items-center justify-center bg-surface/60 p-6 dark:bg-white/5">
+                  <img src={item.src} alt={item.name} loading="lazy" className="max-h-full w-full object-contain transition duration-300 group-hover:scale-105 dark:brightness-0 dark:invert" />
                 </span>
               ) : (
                 <BlurImg src={item.src} alt={item.name} className="aspect-square" imgClassName="group-hover:scale-[1.04]" />
