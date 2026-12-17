@@ -307,13 +307,18 @@ function Clientele({ lang, t }: { lang: Lang; t: T }) {
         {CLIENT_LOGOS.map((logo) => (
           <li
             key={logo.name}
-            className="rv group flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-surface/60 px-4 py-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-lg dark:bg-white/5"
+            className="rv group hover-lift flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-surface/60 px-4 py-5 dark:bg-white/5"
           >
             <img
               src={logo.src}
               alt={`${logo.name} logo`}
               loading="lazy"
-              className="h-14 w-full object-contain transition duration-300 group-hover:scale-105 dark:brightness-0 dark:invert"
+              className={cn(
+                "h-14 w-full object-contain transition duration-300 group-hover:scale-105",
+                ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(logo.name)
+                  ? "rounded-xl bg-white p-1.5"
+                  : "dark:brightness-0 dark:invert",
+              )}
             />
             <span className="text-center text-xs font-medium text-muted-foreground">{logo.name}</span>
           </li>
@@ -413,7 +418,7 @@ function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
 function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
   const Icon = SERVICE_ICONS[s.icon]
   return (
-    <article className="rv group flex flex-col overflow-hidden rounded-3xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-xl hover:shadow-black/10">
+    <article className="rv group hover-lift flex flex-col overflow-hidden rounded-3xl border border-border bg-surface">
       <a href={`#/services/${s.slug}`} className="block" aria-label={t(s.title)}>
         <BlurImg src={SERVICE_IMG[s.slug]} alt={t(s.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
       </a>
@@ -451,8 +456,8 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
       {list.map((pt) => {
         const Icon = pt.icon
         return (
-          <li key={pt.title.en} className={cn("rv flex items-start gap-4", align === "end" && "lg:flex-row-reverse lg:text-end")}>
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
+          <li key={pt.title.en} className={cn("rv why-point flex items-start gap-4", align === "end" && "lg:flex-row-reverse lg:text-end")}>
+            <span className="why-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
               <Icon className="h-6 w-6" aria-hidden />
             </span>
             <span>
@@ -479,7 +484,16 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
         {side(points.slice(0, 3), "end")}
         <div className="rv relative mx-auto w-full max-w-sm">
           <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
-          <BlurImg src={IMG_WHY} alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"} className="relative aspect-square rounded-full border border-brand/40 shadow-2xl shadow-brand/30" />
+          <img
+            src={IMG_WHY}
+            alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
+            loading="lazy"
+            className="relative aspect-square w-full object-cover"
+            style={{
+              maskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
+              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
+            }}
+          />
           <span aria-hidden className="pixel-drift absolute -start-2 top-10 h-3 w-3 bg-brand shadow-[0_0_20px_var(--glow)]" />
           <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
         </div>
@@ -525,7 +539,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             {t(UI.heroSub)}
           </p>
           <div className="hero-rv mt-9 flex flex-wrap items-center justify-center gap-3" style={{ "--d": "240ms" } as React.CSSProperties}>
-            <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110">
+            <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 hover-glow rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110">
               <MessageCircle className="h-5 w-5" aria-hidden />
               {t(UI.heroCta)}
             </a>
@@ -603,7 +617,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
       <Section title={t(UI.workTitle)}>
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
-            <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
+            <article key={c.client} className="rv group hover-lift relative overflow-hidden rounded-3xl border border-border bg-surface">
               <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
@@ -715,7 +729,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
-            <article key={v.title.en} className="rv rounded-3xl border border-border bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-brand/60">
+            <article key={v.title.en} className="rv hover-lift rounded-3xl border border-border bg-surface p-6">
               <p aria-hidden className="font-display text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 font-display text-lg font-bold">{t(v.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(v.desc)}</p>
@@ -814,7 +828,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 hover-glow rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />
               {t(UI.askService)}
@@ -827,7 +841,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
       <Section title={t(UI.processTitle)}>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {PROCESS.map((step, i) => (
-            <li key={step.title.en} className="rv rounded-3xl border border-border bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-brand/60">
+            <li key={step.title.en} className="rv hover-lift rounded-3xl border border-border bg-surface p-6">
               <span aria-hidden className="grid h-10 w-10 place-items-center bg-brand font-display font-extrabold text-white shadow-[0_0_20px_var(--glow)]">
                 {i + 1}
               </span>
@@ -846,7 +860,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
                 key={item.name}
                 type="button"
                 onClick={() => setLightbox(i)}
-                className="rv group overflow-hidden rounded-3xl border border-border bg-surface text-start transition duration-200 hover:-translate-y-1 hover:border-brand/60"
+                className="rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               >
                 <BlurImg src={item.src} alt={item.name} className="aspect-square" imgClassName="group-hover:scale-[1.04]" />
                 <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
@@ -935,12 +949,12 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               key={`${item.cat}-${item.name}`}
               type="button"
               onClick={() => setLightbox(i)}
-              className="hero-rv group overflow-hidden rounded-3xl border border-border bg-surface text-start transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-xl"
+              className="hero-rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
               {item.contain ? (
                 <span className="flex aspect-square items-center justify-center bg-surface/60 p-6 dark:bg-white/5">
-                  <img src={item.src} alt={item.name} loading="lazy" className="max-h-full w-full object-contain transition duration-300 group-hover:scale-105 dark:brightness-0 dark:invert" />
+                  <img src={item.src} alt={item.name} loading="lazy" className={cn("max-h-full w-full object-contain transition duration-300 group-hover:scale-105", ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(item.name) ? "rounded-2xl bg-white p-3" : "dark:brightness-0 dark:invert")} />
                 </span>
               ) : (
                 <BlurImg src={item.src} alt={item.name} className="aspect-square" imgClassName="group-hover:scale-[1.04]" />
@@ -957,7 +971,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
       <Section title={t(UI.workTitle)}>
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
-            <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
+            <article key={c.client} className="rv group hover-lift relative overflow-hidden rounded-3xl border border-border bg-surface">
               <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
@@ -992,7 +1006,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-4 md:grid-cols-3">
           {ARTICLES.map((a) => (
-            <article key={a.slug} className="rv group flex flex-col overflow-hidden rounded-3xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-xl">
+            <article key={a.slug} className="rv group hover-lift flex flex-col overflow-hidden rounded-3xl border border-border bg-surface">
               <a href={`#/blog/${a.slug}`} aria-label={t(a.title)}>
                 <BlurImg src={ARTICLE_IMG[ARTICLES.indexOf(a)]} alt={t(a.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
               </a>
@@ -1283,7 +1297,7 @@ function ContactForm({ lang }: { lang: Lang }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
+        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 hover-glow rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
       >
         <Send className="flip h-4 w-4" aria-hidden />
         {status === "sending" ? t(UI.form.sending) : t(UI.form.send)}
@@ -1450,7 +1464,7 @@ export default function App() {
                   href={r === "" ? "#/" : `#/${r}`}
                   aria-current={isActive(r) ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
+                    "nav-link rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
                     isActive(r) ? "bg-brand/15 text-accent" : "text-muted-foreground",
                   )}
                 >
@@ -1466,7 +1480,7 @@ export default function App() {
             <button type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} className="grid min-h-11 min-w-11 place-items-center rounded-full text-muted-foreground transition hover:bg-surface hover:text-foreground">
               {theme === "dark" ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
             </button>
-            <a href="#/contact" className="hidden min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:brightness-110 sm:inline-flex">
+            <a href="#/contact" className="hover-glow hidden min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:brightness-110 sm:inline-flex">
               {lang === "ar" ? "ابدأ مشروعاً" : "Start a Project"}
             </a>
             <button type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label={menu ? "Close menu" : "Open menu"} className="grid min-h-11 min-w-11 place-items-center rounded-full transition hover:bg-surface lg:hidden">

@@ -96,3 +96,16 @@ input,select,textarea{font:inherit}
 @keyframes pixel-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .h1-sweep{transform-origin:left;animation:pixel-sweep 1s cubic-bezier(.22,1,.36,1) .7s both}
 [dir=rtl] .h1-sweep{transform-origin:right}
+
+/* Hover effects */
+.hover-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.hover-lift:hover{transform:translateY(-6px);border-color:var(--brand);box-shadow:0 24px 50px -18px var(--glow)}
+.hover-glow{transition:box-shadow .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.hover-glow:hover{box-shadow:0 0 34px var(--glow);transform:translateY(-2px)}
+.why-point{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.why-point:hover{transform:translateY(-4px)}
+.why-point:hover .why-icon{box-shadow:0 0 34px var(--glow);transform:scale(1.08) rotate(-4deg)}
+.why-icon{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-link:hover::after{transform:scaleX(1)}
