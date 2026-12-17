@@ -256,13 +256,6 @@ function PageHero({
             {sub}
           </p>
         ) : null}
-        <div aria-hidden className="hero-rv mx-auto mt-9 flex items-center justify-center gap-1.5" style={{ "--d": "240ms" } as React.CSSProperties}>
-          <span className="h-1.5 w-3 bg-foreground/25" />
-          <span className="h-1.5 w-3 bg-foreground/25" />
-          <span className="h-1.5 w-10 bg-brand shadow-[0_0_14px_var(--glow)]" />
-          <span className="h-1.5 w-3 bg-foreground/25" />
-          <span className="h-1.5 w-3 bg-foreground/25" />
-        </div>
       </div>
     </section>
   )
@@ -473,8 +466,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     <section className="mx-auto w-full max-w-6xl px-5 py-20">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
-        <div aria-hidden className="mx-auto mt-5 h-1.5 w-24 rounded-full bg-gradient-to-r from-brand to-accent shadow-[0_0_16px_var(--glow)]" />
-        <p className="mt-5 text-lg text-muted-foreground">
+                <p className="mt-5 text-lg text-muted-foreground">
           {lang === "ar"
             ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
             : "We have a track record of over 85% returning clients. Our unique selling points set us apart in this ever-growing market."}
@@ -531,7 +523,6 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             ))}
             <span aria-hidden className="relative inline-block">
               <span key={heroIdx} className="h1-word h1-gradient">{(lang === "ar" ? ["رؤيتك", "علامتك", "محتواك", "حملاتك", "أفكارك", "نموّك"] : ["vision", "brands", "content", "campaigns", "ideas", "growth"])[heroIdx]}</span>
-              <span aria-hidden className="h1-sweep absolute -bottom-1 start-0 h-1.5 w-full bg-brand/70 shadow-[0_0_16px_var(--glow)]" />
             </span>
             <span aria-hidden className="h1-word ms-[0.28em]" style={{ animationDelay: "460ms" }}>{lang === "ar" ? "إلى واقع." : "to life."}</span>
           </h1>
@@ -547,11 +538,6 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroCta2)}
               <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
             </a>
-          </div>
-          <div className="hero-rv mt-10 flex items-center justify-center gap-2" style={{ "--d": "320ms" } as React.CSSProperties} aria-hidden>
-            {SERVICES.map((s, i) => (
-              <span key={s.slug} title={t(s.title)} className={cn("h-1.5 transition-all duration-500", i === heroIdx ? "w-8 bg-brand" : "w-3 bg-foreground/25")} />
-            ))}
           </div>
           <a href={BROCHURE_URL} target="_blank" rel="noopener noreferrer" className="hero-rv mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-accent" style={{ "--d": "400ms" } as React.CSSProperties}>
             <Download className="h-4 w-4" aria-hidden />
@@ -591,7 +577,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
           <div className="rv">
             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t(UI.aboutTitle)}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t(UI.aboutSub)}</p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {VALUES.slice(0, 3).map((v) => (
                 <li key={v.title.en} className="flex items-start gap-3">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/15 text-accent">
@@ -696,7 +682,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
       />
       <StatsStrip stats={ABOUT_STATS} t={t} />
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+        <div className="mx-auto max-w-3xl">
           <div className="rv">
             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
               {lang === "ar" ? "لا نتوقف حتى نحقق الأهداف." : "We do not stop until we achieve the goals."}
@@ -720,7 +706,6 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
               </div>
             </div>
           </div>
-          <BlurImg src={IMG_STUDIO} alt={lang === "ar" ? "أهدافنا" : "Our goals"} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </section>
 
@@ -736,11 +721,10 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
             </article>
           ))}
         </div>
-        <BlurImg src={IMG_SOCIAL} alt={lang === "ar" ? "تميزنا" : "Our uniqueness"} className="rv mt-6 aspect-[21/9] rounded-3xl border border-border" />
       </Section>
 
       <Section title={lang === "ar" ? "رحلتنا." : "Our journey."}>
-        <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto max-w-3xl">
           <ol className="relative space-y-8 border-s-2 border-border ps-8">
             {journey.map((j) => (
               <li key={j.year} className="rv relative">
@@ -751,7 +735,6 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
               </li>
             ))}
           </ol>
-          <BlurImg src={IMG_ADS} alt={lang === "ar" ? "رحلتنا" : "Our journey"} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </Section>
 
@@ -802,7 +785,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
       />
       {stats ? <StatsStrip stats={stats} t={t} /> : null}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
-        <div className="grid items-start gap-10 lg:grid-cols-2">
+        <div className="mx-auto max-w-4xl">
           <div className="rv">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
               <Icon className="h-6 w-6" aria-hidden />
@@ -810,7 +793,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
             <h2 className="mt-5 font-display text-3xl font-bold tracking-tight">
               {lang === "ar" ? "ماذا تحصل عليه" : "What you get"}
             </h2>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {s.items[lang].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/15 text-accent">
@@ -834,7 +817,6 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
               {t(UI.askService)}
             </a>
           </div>
-          <BlurImg src={IMG_STUDIO} alt={t(s.title)} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </section>
 
@@ -862,7 +844,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
                 onClick={() => setLightbox(i)}
                 className="rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               >
-                <BlurImg src={item.src} alt={item.name} className="aspect-square" imgClassName="group-hover:scale-[1.04]" />
+                <span className="block bg-surface p-3 dark:bg-white/5"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
                 <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
               </button>
             ))}
@@ -957,7 +939,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
                   <img src={item.src} alt={item.name} loading="lazy" className={cn("max-h-full w-full object-contain transition duration-300 group-hover:scale-105", ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(item.name) ? "rounded-2xl bg-white p-3" : "dark:brightness-0 dark:invert")} />
                 </span>
               ) : (
-                <BlurImg src={item.src} alt={item.name} className="aspect-square" imgClassName="group-hover:scale-[1.04]" />
+                <span className="block bg-surface p-3 dark:bg-white/5"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
               <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
             </button>
@@ -1509,10 +1491,10 @@ export default function App() {
         {page}
       </main>
 
-      <footer className="border-t border-border bg-surface/60">
+      <footer className="border-t border-white/10 bg-[#0b0814] text-white [&_.text-muted-foreground]:text-white/60">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-11 w-auto" />
+            <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto brightness-0 invert" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(UI.footerLine)}</p>
             <a href={BROCHURE_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent transition hover:brightness-125">
               <Download className="h-4 w-4" aria-hidden />

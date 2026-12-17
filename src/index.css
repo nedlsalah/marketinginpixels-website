@@ -106,6 +106,3 @@ input,select,textarea{font:inherit}
 .why-point:hover{transform:translateY(-4px)}
 .why-point:hover .why-icon{box-shadow:0 0 34px var(--glow);transform:scale(1.08) rotate(-4deg)}
 .why-icon{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
-.nav-link{position:relative}
-.nav-link::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.nav-link:hover::after{transform:scaleX(1)}
