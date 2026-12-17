@@ -44,15 +44,11 @@ import {
   type Service,
 } from "./data/content"
 import {
-  ABOUT_IMAGES,
   AVATARS,
   CASE_IMAGE,
   CLIENT_LOGOS,
-  HERO_IMAGES,
   KIDDIE_IMAGE,
   LOGO_PORTFOLIO,
-  SERVICE_IMAGES,
-  SERVICE_IMAGES_2,
 } from "./data/images"
 import { ABOUT_STATS, ARTICLES, SERVICE_STATS } from "./data/pages"
 import { cn } from "./lib/utils"
@@ -171,6 +167,79 @@ function BlurImg({
   )
 }
 
+const VISUAL_GRADIENTS = [
+  "linear-gradient(135deg,#1d0f3d 0%,#6d28d9 55%,#a78bfa 100%)",
+  "linear-gradient(135deg,#2a1650 0%,#7c3aed 50%,#c4b5fd 100%)",
+  "linear-gradient(150deg,#120e1d 0%,#5b21b6 55%,#8b5cf6 100%)",
+  "linear-gradient(135deg,#3b1470 0%,#8b5cf6 55%,#ddd6fe 100%)",
+  "linear-gradient(150deg,#1d0f3d 0%,#6d28d9 45%,#a78bfa 100%)",
+  "linear-gradient(135deg,#2a1650 0%,#7c3aed 60%,#c4b5fd 100%)",
+]
+
+function BrandVisual({
+  icon: Icon,
+  label,
+  variant = 0,
+  className,
+}: {
+  icon: typeof Fingerprint
+  label: string
+  variant?: number
+  className?: string
+}) {
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      className={cn("relative block overflow-hidden", className)}
+      style={{ background: VISUAL_GRADIENTS[variant % VISUAL_GRADIENTS.length] }}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-0 opacity-60"
+        style={{
+          backgroundImage: "radial-gradient(circle, rgba(255,255,255,.22) 1.5px, transparent 1.6px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+      <span aria-hidden className="absolute -end-10 -top-10 h-44 w-44 rounded-full border border-white/25" />
+      <span aria-hidden className="absolute -end-4 -top-4 h-44 w-44 rounded-full border border-white/15" />
+      <span aria-hidden className="pixel-drift absolute bottom-8 start-8 h-3 w-3 bg-white/80 shadow-[0_0_18px_rgba(255,255,255,.8)]" />
+      <span aria-hidden className="pixel-float absolute end-10 top-10 h-2 w-2 bg-white/70" />
+      <span aria-hidden className="absolute bottom-14 end-16 h-2.5 w-2.5 bg-white/50" />
+      <span className="absolute inset-0 grid place-items-center">
+        <span className="pixel-float grid h-24 w-24 place-items-center rounded-[1.75rem] bg-white/12 text-white shadow-[0_18px_50px_rgba(18,14,29,.45)] ring-1 ring-white/35 backdrop-blur-sm">
+          <Icon className="h-12 w-12" aria-hidden />
+        </span>
+      </span>
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/25" />
+    </span>
+  )
+}
+
+function AboutVenn({ lang }: { lang: Lang }) {
+  const labels =
+    lang === "ar"
+      ? { a: "الهوية", b: "التسويق", c: "الإبداع" }
+      : { a: "Branding", b: "Marketing", c: "Awesomeness" }
+  return (
+    <div role="img" aria-label={`${labels.a}, ${labels.b}, ${labels.c}`} className="rv relative mx-auto aspect-square w-full max-w-md">
+      <div aria-hidden className="absolute start-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#c4b5fd]/80 mix-blend-multiply dark:mix-blend-screen">
+        <span className="-translate-y-8 -rotate-6 font-display text-lg font-bold text-[#2a1650] sm:text-xl">{labels.a}</span>
+      </div>
+      <div aria-hidden className="absolute end-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen">
+        <span className="-translate-y-8 rotate-3 font-display text-lg font-bold text-white sm:text-xl">{labels.b}</span>
+      </div>
+      <div aria-hidden className="absolute bottom-[2%] start-[21%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen">
+        <span className="translate-y-10 -rotate-6 font-display text-lg font-bold text-white sm:text-xl">{labels.c}</span>
+      </div>
+      <span className="absolute left-1/2 top-[46%] grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-[#120e1d] text-white shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
+        <Camera className="h-10 w-10" aria-hidden />
+      </span>
+    </div>
+  )
+}
+
 function Section({
   title,
   sub,
@@ -196,12 +265,14 @@ function PageHero({
   sub,
   image,
   imageAlt,
+  visual,
   crumb,
 }: {
   title: string
   sub?: string
   image?: string
   imageAlt?: string
+  visual?: ReactNode
   crumb: string
 }) {
   return (
@@ -219,7 +290,9 @@ function PageHero({
             </p>
           ) : null}
         </div>
-        {image ? (
+        {visual ? (
+          <div className="hero-rv">{visual}</div>
+        ) : image ? (
           <BlurImg
             src={image}
             alt={imageAlt ?? title}
@@ -379,7 +452,7 @@ function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
   return (
     <article className="rv group flex flex-col overflow-hidden rounded-3xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-xl hover:shadow-black/10">
       <a href={`#/services/${s.slug}`} className="block" aria-label={t(s.title)}>
-        <BlurImg src={SERVICE_IMAGES[s.slug]} alt={t(s.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
+        <BrandVisual icon={Icon} label={t(s.title)} variant={SERVICES.indexOf(s)} className="aspect-[16/10] transition duration-300 group-hover:scale-[1.02]" />
       </a>
       <div className="flex flex-1 flex-col p-6">
         <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
@@ -402,27 +475,19 @@ function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
 function HomePage({ lang, t }: { lang: Lang; t: T }) {
   const [heroIdx, setHeroIdx] = useState(0)
   useEffect(() => {
-    const id = setInterval(() => setHeroIdx((i) => (i + 1) % HERO_IMAGES.length), 4200)
+    const id = setInterval(() => setHeroIdx((i) => (i + 1) % SERVICES.length), 2600)
     return () => clearInterval(id)
   }, [])
 
   return (
     <>
       <section className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-32">
-        {HERO_IMAGES.map((img, i) => (
-          <img
-            key={img.src}
-            src={img.src}
-            alt=""
-            aria-hidden
-            loading={i === 0 ? "eager" : "lazy"}
-            className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms]",
-              i === heroIdx ? "opacity-35" : "opacity-0",
-            )}
-          />
-        ))}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/55 to-background" />
+        <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(160deg, var(--background) 0%, var(--surface) 55%, var(--background) 100%)" }} />
+        <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
+        <span aria-hidden className="pixel-drift absolute start-[12%] top-[24%] h-3 w-3 bg-brand shadow-[0_0_22px_var(--glow)]" />
+        <span aria-hidden className="pixel-float absolute end-[14%] top-[30%] h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
+        <span aria-hidden className="pixel-float absolute bottom-[22%] start-[20%] h-2 w-2 bg-accent" />
+        <span aria-hidden className="pixel-drift absolute bottom-[28%] end-[20%] h-3.5 w-3.5 bg-brand/70 shadow-[0_0_22px_var(--glow)]" />
         <div aria-hidden className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
@@ -446,8 +511,8 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             </a>
           </div>
           <div className="hero-rv mt-8 flex items-center justify-center gap-2" style={{ "--d": "320ms" } as React.CSSProperties} aria-hidden>
-            {HERO_IMAGES.map((img, i) => (
-              <span key={img.src} className={cn("h-1.5 transition-all duration-500", i === heroIdx ? "w-8 bg-brand" : "w-3 bg-foreground/25")} />
+            {SERVICES.map((s, i) => (
+              <span key={s.slug} title={t(s.title)} className={cn("h-1.5 transition-all duration-500", i === heroIdx ? "w-8 bg-brand" : "w-3 bg-foreground/25")} />
             ))}
           </div>
           <a href={BROCHURE_URL} target="_blank" rel="noopener noreferrer" className="hero-rv mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-accent" style={{ "--d": "400ms" } as React.CSSProperties}>
@@ -484,7 +549,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <BlurImg src={ABOUT_IMAGES.home} alt="Marketing in Pixels team work" className="rv aspect-[4/3] rounded-3xl border border-border" imgClassName="object-contain bg-white p-4" />
+          <AboutVenn lang={lang} />
           <div className="rv">
             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t(UI.aboutTitle)}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t(UI.aboutSub)}</p>
@@ -513,7 +578,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
             <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
-              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
+              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName={i === 0 ? "object-contain bg-white p-10 group-hover:scale-[1.04]" : "group-hover:scale-[1.04]"} />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
                 <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
@@ -587,8 +652,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
         crumb={lang === "ar" ? "من نحن" : "About us"}
         title={t(UI.aboutTitle)}
         sub={t(UI.aboutSub)}
-        image={ABOUT_IMAGES.intro}
-        imageAlt="Marketing in Pixels illustration"
+        visual={<AboutVenn lang={lang} />}
       />
       <StatsStrip stats={ABOUT_STATS} t={t} />
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
@@ -616,7 +680,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
               </div>
             </div>
           </div>
-          <BlurImg src={ABOUT_IMAGES.goals} alt="Goals illustration" className="rv aspect-[4/3] rounded-3xl border border-border" imgClassName="object-contain bg-white p-4" />
+          <BrandVisual icon={Target} label={lang === "ar" ? "أهدافنا" : "Our goals"} variant={1} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </section>
 
@@ -632,7 +696,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
             </article>
           ))}
         </div>
-        <BlurImg src={ABOUT_IMAGES.uniqueness} alt="Our uniqueness" className="rv mt-6 aspect-[21/9] rounded-3xl border border-border" />
+        <BrandVisual icon={Fingerprint} label={lang === "ar" ? "تميزنا" : "Our uniqueness"} variant={3} className="rv mt-6 aspect-[21/9] rounded-3xl border border-border" />
       </Section>
 
       <Section title={lang === "ar" ? "رحلتنا." : "Our journey."}>
@@ -647,7 +711,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
               </li>
             ))}
           </ol>
-          <BlurImg src={ABOUT_IMAGES.journey} alt="Our journey" className="rv aspect-[4/3] rounded-3xl border border-border" imgClassName="object-contain bg-white p-4" />
+          <BrandVisual icon={Globe} label={lang === "ar" ? "رحلتنا" : "Our journey"} variant={2} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </Section>
 
@@ -666,8 +730,7 @@ function ServicesPage({ lang, t }: { lang: Lang; t: T }) {
         crumb={lang === "ar" ? "خدماتنا" : "Our services"}
         title={lang === "ar" ? "نقدم خدمات بأفضل جودة." : "We provide the best quality services."}
         sub={t(UI.servicesSub)}
-        image={HERO_IMAGES[0].src}
-        imageAlt={HERO_IMAGES[0].alt}
+        visual={<BrandVisual icon={MessagesSquare} label={t(UI.nav.services)} variant={0} className="aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20" />}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -695,8 +758,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
         crumb={t(s.title)}
         title={t(s.headline)}
         sub={t(s.desc)}
-        image={SERVICE_IMAGES[s.slug]}
-        imageAlt={t(s.title)}
+        visual={<BrandVisual icon={Icon} label={t(s.title)} variant={SERVICES.indexOf(s)} className="aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20" />}
       />
       {stats ? <StatsStrip stats={stats} t={t} /> : null}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
@@ -732,7 +794,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
               {t(UI.askService)}
             </a>
           </div>
-          <BlurImg src={SERVICE_IMAGES_2[s.slug]} alt={t(s.title)} className="rv aspect-[4/3] rounded-3xl border border-border" />
+          <BrandVisual icon={Icon} label={t(s.title)} variant={SERVICES.indexOf(s) + 2} className="rv aspect-[4/3] rounded-3xl border border-border" />
         </div>
       </section>
 
@@ -872,7 +934,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
             <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
-              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
+              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName={i === 0 ? "object-contain bg-white p-10 group-hover:scale-[1.04]" : "group-hover:scale-[1.04]"} />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
                 <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
@@ -901,15 +963,14 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
             ? "نصائح عملية من فريق يبني العلامات والمحتوى والحملات كل يوم."
             : "Practical advice from a team that builds brands, content and campaigns every day."
         }
-        image={ARTICLES[1].image}
-        imageAlt={t(ARTICLES[1].title)}
+        visual={<BrandVisual icon={PenTool} label={lang === "ar" ? "المدونة" : "Blog"} variant={4} className="aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20" />}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-4 md:grid-cols-3">
           {ARTICLES.map((a) => (
             <article key={a.slug} className="rv group flex flex-col overflow-hidden rounded-3xl border border-border bg-surface transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-xl">
               <a href={`#/blog/${a.slug}`} aria-label={t(a.title)}>
-                <BlurImg src={a.image} alt={t(a.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
+                <BrandVisual icon={PenTool} label={t(a.title)} variant={ARTICLES.indexOf(a) + 1} className="aspect-[16/10] transition duration-300 group-hover:scale-[1.02]" />
               </a>
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="font-display text-xl font-bold leading-snug">
@@ -934,7 +995,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
   const a = ARTICLES.find((x) => x.slug === slug) ?? ARTICLES[0]
   return (
     <>
-      <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={a.image} imageAlt={t(a.title)} />
+      <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} visual={<BrandVisual icon={PenTool} label={t(a.title)} variant={ARTICLES.indexOf(a) + 1} className="aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20" />} />
       <article className="mx-auto w-full max-w-3xl px-5 pb-14 sm:pb-20" dir="ltr">
         {a.body.map((para, i) => (
           <p key={i} className={cn("rv leading-relaxed text-muted-foreground", i === 0 ? "text-lg text-foreground" : "mt-5")}>
@@ -958,8 +1019,7 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
         crumb={lang === "ar" ? "تواصل معنا" : "Contact us"}
         title={t(UI.contactTitle)}
         sub={t(UI.contactSub)}
-        image={HERO_IMAGES[4].src}
-        imageAlt={HERO_IMAGES[4].alt}
+        visual={<BrandVisual icon={MessageCircle} label={t(UI.nav.contact)} variant={5} className="aspect-[4/3] rounded-3xl border border-border shadow-2xl shadow-black/20" />}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
