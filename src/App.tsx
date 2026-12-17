@@ -25,7 +25,7 @@ import {
   X,
 } from "lucide-react"
 import { LOGO_FULL, LOGO_ICON } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -56,7 +56,6 @@ import {
 } from "./data/content"
 import {
   AVATARS,
-  CASE_IMAGE,
   CLIENT_LOGOS,
   KIDDIE_IMAGE,
   LOGO_PORTFOLIO,
@@ -471,6 +470,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
               <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
             </a>
           </div>
+          <BlurImg src={IMG_STUDIO} alt="Marketing in Pixels studio" eager className="hero-rv mx-auto mt-12 aspect-[21/9] w-full max-w-4xl rounded-3xl border border-border shadow-2xl shadow-brand/20" />
           <div className="hero-rv mt-8 flex items-center justify-center gap-2" style={{ "--d": "320ms" } as React.CSSProperties} aria-hidden>
             {SERVICES.map((s, i) => (
               <span key={s.slug} title={t(s.title)} className={cn("h-1.5 transition-all duration-500", i === heroIdx ? "w-8 bg-brand" : "w-3 bg-foreground/25")} />
@@ -539,7 +539,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
             <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
-              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName={i === 0 ? "object-contain bg-white p-10 group-hover:scale-[1.04]" : "group-hover:scale-[1.04]"} />
+              <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
                 <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
@@ -825,10 +825,10 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   const items: (LightboxItem & { cat: string; contain?: boolean })[] = [
     ...LOGO_PORTFOLIO.map((x) => ({ ...x, cat: "logos" })),
     ...CLIENT_LOGOS.map((x) => ({ ...x, cat: "clients", contain: true })),
-    { name: "Maestros Football Academy case study", src: CASE_IMAGE, cat: "cases" },
     { name: "Kiddie Express, Dubai", src: KIDDIE_IMAGE, cat: "cases" },
   ]
-  const shown = cat === "all" ? items : items.filter((x) => x.cat === cat)
+  const unique = items.filter((x, i) => items.findIndex((y) => y.src === x.src) === i)
+  const shown = cat === "all" ? unique : unique.filter((x) => x.cat === cat)
 
   return (
     <>
@@ -861,7 +861,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
             >
               {t(c.label)}
               <span className="ms-2 text-sm opacity-70" dir="ltr">
-                {c.id === "all" ? items.length : items.filter((x) => x.cat === c.id).length}
+                {c.id === "all" ? unique.length : unique.filter((x) => x.cat === c.id).length}
               </span>
             </button>
           ))}
@@ -895,7 +895,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
             <article key={c.client} className="rv group relative overflow-hidden rounded-3xl border border-border bg-surface">
-              <BlurImg src={i === 0 ? CASE_IMAGE : KIDDIE_IMAGE} alt={c.client} className="aspect-[16/9]" imgClassName={i === 0 ? "object-contain bg-white p-10 group-hover:scale-[1.04]" : "group-hover:scale-[1.04]"} />
+              <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
                 <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
