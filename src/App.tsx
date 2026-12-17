@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react"
 import { LOGO_FULL, LOGO_ICON } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_WHY_LIGHT, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -309,7 +309,7 @@ function Clientele({ lang, t }: { lang: Lang; t: T }) {
               className={cn(
                 "h-14 w-full object-contain transition duration-300 group-hover:scale-105",
                 ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(logo.name)
-                  ? "rounded-xl bg-white p-1.5"
+                  ? "rounded-xl p-1.5 dark:bg-white"
                   : "dark:brightness-0 dark:invert",
               )}
             />
@@ -477,10 +477,21 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
         <div className="rv relative mx-auto w-full max-w-sm">
           <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
           <img
-            src={IMG_WHY}
+            src={IMG_WHY_LIGHT}
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
             loading="lazy"
-            className="relative aspect-square w-full object-cover"
+            className="relative aspect-square w-full object-cover dark:hidden"
+            style={{
+              maskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 74%)",
+              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 74%)",
+            }}
+          />
+          <img
+            src={IMG_WHY}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="relative hidden aspect-square w-full object-cover dark:block"
             style={{
               maskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
               WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 52%, transparent 72%)",
@@ -936,7 +947,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
             >
               {item.contain ? (
                 <span className="flex aspect-square items-center justify-center bg-surface/60 p-6 dark:bg-white/5">
-                  <img src={item.src} alt={item.name} loading="lazy" className={cn("max-h-full w-full object-contain transition duration-300 group-hover:scale-105", ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(item.name) ? "rounded-2xl bg-white p-3" : "dark:brightness-0 dark:invert")} />
+                  <img src={item.src} alt={item.name} loading="lazy" className={cn("max-h-full w-full object-contain transition duration-300 group-hover:scale-105", ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(item.name) ? "rounded-2xl p-3 dark:bg-white" : "dark:brightness-0 dark:invert")} />
                 </span>
               ) : (
                 <span className="block bg-surface p-3 dark:bg-white/5"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
