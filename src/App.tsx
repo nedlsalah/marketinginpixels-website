@@ -12,6 +12,9 @@ import {
   Globe,
   Mail,
   MapPin,
+  Sparkles,
+  ShieldCheck,
+  Lightbulb,
   Menu,
   MessageCircle,
   MessagesSquare,
@@ -25,7 +28,7 @@ import {
   X,
 } from "lucide-react"
 import { LOGO_FULL, LOGO_ICON } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -432,10 +435,64 @@ function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
   )
 }
 
+
+function WhyChooseUs({ lang }: { lang: Lang }) {
+  const points: { icon: typeof Target; title: Record<Lang, string>; sub: Record<Lang, string> }[] = [
+    { icon: MessagesSquare, title: { en: "One-stop shop", ar: "كل شيء في مكان واحد" }, sub: { en: "for all your digital marketing solutions", ar: "لكل حلول التسويق الرقمي" } },
+    { icon: Target, title: { en: "Prioritizing business needs", ar: "أولوية لاحتياجات عملك" }, sub: { en: "and meeting deadlines", ar: "واحترام المواعيد" } },
+    { icon: MapPin, title: { en: "Operations based in Abu Dhabi", ar: "عملياتنا من أبوظبي" }, sub: { en: "serving the UAE and beyond", ar: "نخدم الإمارات وخارجها" } },
+    { icon: Lightbulb, title: { en: "Creativity and precision", ar: "إبداع ودقة" }, sub: { en: "a hallmark of our work", ar: "علامة مميزة لعملنا" } },
+    { icon: Globe, title: { en: "Multiplying returning clients", ar: "عملاء يعودون ويتزايدون" }, sub: { en: "all around the globe", ar: "من كل أنحاء العالم" } },
+    { icon: Sparkles, title: { en: "Always updated", ar: "دائماً محدّثون" }, sub: { en: "with the latest trends and best software", ar: "بأحدث الاتجاهات وأفضل الأدوات" } },
+    { icon: ShieldCheck, title: { en: "Quality assured", ar: "جودة مضمونة" }, sub: { en: "services across all domains", ar: "خدمات في كل المجالات" } },
+  ]
+  const side = (list: typeof points, align: "start" | "end") => (
+    <ul className="flex flex-col justify-center gap-7">
+      {list.map((pt) => {
+        const Icon = pt.icon
+        return (
+          <li key={pt.title.en} className={cn("rv flex items-start gap-4", align === "end" && "lg:flex-row-reverse lg:text-end")}>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
+              <Icon className="h-6 w-6" aria-hidden />
+            </span>
+            <span>
+              <span className="block font-display text-lg font-extrabold uppercase tracking-tight text-accent">{pt.title[lang]}</span>
+              <span className="mt-0.5 block text-muted-foreground">{pt.sub[lang]}</span>
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+  return (
+    <section className="mx-auto w-full max-w-6xl px-5 py-20">
+      <div className="rv mx-auto max-w-2xl text-center">
+        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
+        <div aria-hidden className="mx-auto mt-5 h-1.5 w-24 rounded-full bg-gradient-to-r from-brand to-accent shadow-[0_0_16px_var(--glow)]" />
+        <p className="mt-5 text-lg text-muted-foreground">
+          {lang === "ar"
+            ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
+            : "We have a track record of over 85% returning clients. Our unique selling points set us apart in this ever-growing market."}
+        </p>
+      </div>
+      <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
+        {side(points.slice(0, 3), "end")}
+        <div className="rv relative mx-auto w-full max-w-sm">
+          <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
+          <BlurImg src={IMG_WHY} alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"} className="relative aspect-square rounded-full border border-brand/40 shadow-2xl shadow-brand/30" />
+          <span aria-hidden className="pixel-drift absolute -start-2 top-10 h-3 w-3 bg-brand shadow-[0_0_20px_var(--glow)]" />
+          <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
+        </div>
+        {side(points.slice(3), "start")}
+      </div>
+    </section>
+  )
+}
+
 function HomePage({ lang, t }: { lang: Lang; t: T }) {
   const [heroIdx, setHeroIdx] = useState(0)
   useEffect(() => {
-    const id = setInterval(() => setHeroIdx((i) => (i + 1) % SERVICES.length), 2600)
+    const id = setInterval(() => setHeroIdx((i) => (i + 1) % SERVICES.length), 2300)
     return () => clearInterval(id)
   }, [])
 
@@ -454,8 +511,15 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
             {t(UI.heroBadge)}
           </p>
-          <h1 className="hero-rv mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl" style={{ "--d": "80ms" } as React.CSSProperties}>
-            {t(UI.heroTitle)}
+          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl" aria-label={t(UI.heroTitle)}>
+            {(lang === "ar" ? ["نحوّل"] : ["We", "bring", "your"]).map((w, i) => (
+              <span key={w} aria-hidden className="h1-word me-[0.28em]" style={{ animationDelay: `${80 + i * 110}ms` }}>{w}</span>
+            ))}
+            <span aria-hidden className="relative inline-block">
+              <span key={heroIdx} className="h1-word h1-gradient">{(lang === "ar" ? ["رؤيتك", "علامتك", "محتواك", "حملاتك", "أفكارك", "نموّك"] : ["vision", "brands", "content", "campaigns", "ideas", "growth"])[heroIdx]}</span>
+              <span aria-hidden className="h1-sweep absolute -bottom-1 start-0 h-1.5 w-full bg-brand/70 shadow-[0_0_16px_var(--glow)]" />
+            </span>
+            <span aria-hidden className="h1-word ms-[0.28em]" style={{ animationDelay: "460ms" }}>{lang === "ar" ? "إلى واقع." : "to life."}</span>
           </h1>
           <p className="hero-rv mx-auto mt-6 max-w-2xl text-lg text-muted-foreground" style={{ "--d": "160ms" } as React.CSSProperties}>
             {t(UI.heroSub)}
@@ -533,6 +597,8 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
           </div>
         </div>
       </section>
+
+      <WhyChooseUs lang={lang} />
 
       <Section title={t(UI.workTitle)}>
         <div className="grid gap-4 md:grid-cols-2">

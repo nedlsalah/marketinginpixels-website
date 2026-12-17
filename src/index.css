@@ -87,3 +87,12 @@ input,select,textarea{font:inherit}
 .pixel-float{animation:pixel-float 5s ease-in-out infinite}
 @keyframes pixel-drift{0%{transform:translate(0,0)}50%{transform:translate(18px,-22px)}100%{transform:translate(0,0)}}
 .pixel-drift{animation:pixel-drift 9s ease-in-out infinite}
+
+/* Creative H1 animation */
+@keyframes word-rise{from{opacity:0;transform:translateY(0.55em) rotate(2deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.h1-word{display:inline-block;animation:word-rise .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes gradient-pan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.h1-gradient{background:linear-gradient(90deg,#6d28d9,#a78bfa,#8b5cf6,#c4b5fd,#6d28d9);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradient-pan 5s ease-in-out infinite}
+@keyframes pixel-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.h1-sweep{transform-origin:left;animation:pixel-sweep 1s cubic-bezier(.22,1,.36,1) .7s both}
+[dir=rtl] .h1-sweep{transform-origin:right}
