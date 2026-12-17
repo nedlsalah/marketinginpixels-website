@@ -840,8 +840,8 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
             ? "تصميم شعارات وهويات وعملاء نعمل معهم، من الموقع الحالي للشركة."
             : "Logo design, identities and the clients we work with, from the company's current site."
         }
-        image={KIDDIE_IMAGE}
-        imageAlt="Kiddie Express salon"
+        image={IMG_BRANDING}
+        imageAlt="Branding work by Marketing in Pixels"
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="rv mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Portfolio categories">
