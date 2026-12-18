@@ -466,7 +466,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
   )
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-10">
-      <div className="rounded-[2.5rem] border border-border bg-white px-6 py-14 text-[#171221] shadow-xl shadow-brand/10 sm:px-10 [&_.text-muted-foreground]:text-[#5b5470]">
+      <div className="rounded-[2.5rem] border border-border bg-white px-6 py-14 text-[#171221] shadow-xl shadow-brand/10 sm:px-10 [&_.text-muted-foreground]:text-[#5b5470] dark:border-white/10 dark:bg-[#0b0814] dark:text-white dark:[&_.text-muted-foreground]:text-white/60">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
@@ -484,10 +484,6 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
             loading="lazy"
             className="relative aspect-square w-full object-cover"
-            style={{
-              maskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 76%)",
-              WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 76%)",
-            }}
           />
           <span aria-hidden className="pixel-drift absolute -start-2 top-10 h-3 w-3 bg-brand shadow-[0_0_20px_var(--glow)]" />
           <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
