@@ -1371,7 +1371,7 @@ export default function App() {
   else page = <HomePage lang={lang} t={t} />
 
   return (
-    <div className="min-h-svh bg-background text-foreground">
+    <div className="relative min-h-svh text-foreground">
       <button type="button" onClick={() => document.getElementById("main")?.focus()} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:min-h-11 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
         {t(UI.skip)}
       </button>
