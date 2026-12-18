@@ -238,7 +238,6 @@ function PageHero({
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
       <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
-      <div aria-hidden className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
       <div className="relative mx-auto max-w-3xl text-center">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -261,7 +260,6 @@ function CtaBand({ lang, t }: { lang: Lang; t: T }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pb-20">
       <div className="rv relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-center text-white sm:px-12">
-        <div aria-hidden className="hero-glow pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full opacity-70" />
         <h2 className="relative font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           {lang === "ar" ? "لنصنع شيئاً استثنائياً." : "Let's create something extraordinary."}
         </h2>
@@ -472,7 +470,6 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
       <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
         {side(points.slice(0, 3), "end")}
         <div className="rv relative mx-auto w-full max-w-sm">
-          <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 rounded-full" />
           <img
             src={IMG_WHY_LIGHT}
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
@@ -497,7 +494,6 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
     <>
       <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
           <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
-                <div aria-hidden className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
