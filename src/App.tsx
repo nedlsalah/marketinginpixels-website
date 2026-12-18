@@ -465,8 +465,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-10">
-      <div className="rounded-[2.5rem] border border-border bg-white px-6 py-14 text-[#171221] shadow-xl shadow-brand/10 sm:px-10 [&_.text-muted-foreground]:text-[#5b5470] dark:border-white/10 dark:bg-[#0b0814] dark:text-white dark:[&_.text-muted-foreground]:text-white/60">
+    <section className="mx-auto w-full max-w-6xl px-5 py-20">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
@@ -489,7 +488,6 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
           <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
         </div>
         {side(points.slice(3), "start")}
-      </div>
       </div>
     </section>
   )
