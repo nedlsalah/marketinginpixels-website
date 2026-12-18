@@ -111,3 +111,6 @@ input,select,textarea{font:inherit}
 /* Marquee/testimonials/hero always move on mobile and tablet too: no reduced-motion kill switch */
 
 @media (max-width:1024px){.mq-track{animation:mq-scroll var(--mq-duration,30s) linear infinite!important}.hover-lift:hover,.why-point:hover{transform:none}}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(139,92,246,.16) 1.5px,transparent 1.6px);background-size:30px 30px}
+[data-theme=dark] body::before{background-image:radial-gradient(circle,rgba(167,139,250,.12) 1.5px,transparent 1.6px)}

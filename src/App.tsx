@@ -346,7 +346,7 @@ function Lightbox({
 
   const item = items[index]
   return (
-    <div className="fixed inset-0 z-[200] flex h-[100dvh] flex-col bg-black/95 p-4" role="dialog" aria-modal="true" aria-label={item.name}>
+    <div className="fixed inset-0 z-[200] flex h-[100dvh] flex-col bg-black/95 p-4" role="dialog" aria-modal="true" aria-label={item.name} onClick={onClose}>
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 py-2 text-white">
         <p className="font-display font-semibold">
           {item.name}
@@ -359,7 +359,7 @@ function Lightbox({
         </button>
       </div>
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
-        <img src={item.src} alt={item.name} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full rounded-2xl bg-white object-contain p-4" />
+        <img src={item.src} alt={item.name} onClick={(e) => e.stopPropagation()} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full rounded-2xl bg-white object-contain p-4" />
         <button
           type="button"
           aria-label="Previous"
@@ -820,16 +820,14 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
       {s.slug === "branding-rebranding" ? (
         <Section title={lang === "ar" ? "أعمال تصميم الشعار." : "Our logo design portfolio."}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {LOGO_PORTFOLIO.slice(0, 8).map((item, i) => (
-              <button
+            {LOGO_PORTFOLIO.slice(0, 8).map((item) => (
+              <div
                 key={item.name}
-                type="button"
-                onClick={() => setLightbox(i)}
                 className="rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               >
                 <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
                 <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
-              </button>
+              </div>
             ))}
           </div>
           <a href="#/portfolio" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 font-semibold transition hover:border-brand">
@@ -908,11 +906,9 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" key={cat}>
-          {shown.map((item, i) => (
-            <button
+          {shown.map((item) => (
+            <div
               key={`${item.cat}-${item.name}`}
-              type="button"
-              onClick={() => setLightbox(i)}
               className="hero-rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
@@ -924,7 +920,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
                 <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
               <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
-            </button>
+            </div>
           ))}
         </div>
         {lightbox !== null ? (
