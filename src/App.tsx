@@ -482,7 +482,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
             src={IMG_WHY_LIGHT}
             alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
             loading="lazy"
-            className="relative aspect-square w-full object-cover"
+            className="relative w-full object-contain"
           />
           <span aria-hidden className="pixel-drift absolute -start-2 top-10 h-3 w-3 bg-brand shadow-[0_0_20px_var(--glow)]" />
           <span aria-hidden className="pixel-float absolute -end-2 bottom-12 h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
