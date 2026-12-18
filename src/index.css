@@ -112,5 +112,6 @@ input,select,textarea{font:inherit}
 
 @media (max-width:1024px){.mq-track{animation:mq-scroll var(--mq-duration,30s) linear infinite!important}.hover-lift:hover,.why-point:hover{transform:none}}
 
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(139,92,246,.16) 1.5px,transparent 1.6px);background-size:30px 30px}
-[data-theme=dark] body::before{background-image:radial-gradient(circle,rgba(167,139,250,.12) 1.5px,transparent 1.6px)}
+
+body::before{content:"";position:fixed;inset:-72px;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><rect x='30' y='30' width='12' height='12' rx='2' transform='rotate(45 36 36)' fill='%238b5cf6'/></svg>");background-size:72px 72px;opacity:.14;mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);animation:pattern-float 14s ease-in-out infinite alternate}
+@keyframes pattern-float{from{transform:translateY(0)}to{transform:translateY(-36px)}}
