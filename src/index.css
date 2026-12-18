@@ -3,8 +3,8 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 
-:root,[data-theme=dark]{--background:#08070c;--foreground:#f6f4fb;--surface:#120e1d;--muted-foreground:#b3aac6;--border:rgba(246,244,251,.1);--accent:#a78bfa;--brand:#8b5cf6;--glow:rgba(139,92,246,.42)}
-[data-theme=light]{--background:#fbfaff;--foreground:#120e1d;--surface:#f0ebfb;--muted-foreground:#554e6b;--border:rgba(18,14,29,.1);--accent:#6d28d9;--brand:#8b5cf6;--glow:rgba(139,92,246,.22)}
+:root,[data-theme=dark]{--background:#08070c;--foreground:#f6f4fb;--surface:#120e1d;--muted-foreground:#b3aac6;--border:rgba(246,244,251,.1);--accent:#a78bfa;--brand:#7c3aed;--glow:rgba(139,92,246,.42)}
+[data-theme=light]{--background:#fbfaff;--foreground:#120e1d;--surface:#f0ebfb;--muted-foreground:#554e6b;--border:rgba(18,14,29,.1);--accent:#6d28d9;--brand:#7c3aed;--glow:rgba(139,92,246,.22)}
 
 @theme inline{
   --color-background:var(--background);--color-foreground:var(--foreground);--color-surface:var(--surface);
@@ -106,3 +106,6 @@ input,select,textarea{font:inherit}
 .why-point:hover{transform:translateY(-4px)}
 .why-point:hover .why-icon{box-shadow:0 0 34px var(--glow);transform:scale(1.08) rotate(-4deg)}
 .why-icon{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

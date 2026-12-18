@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react"
 import { LOGO_FULL } from "./assets/logo"
-import { IMG_ADS, IMG_BLOG, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY_LIGHT, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_STUDIO, IMG_WEBSITE } from "./assets/generated"
+import { IMG_ADS, IMG_MAESTROS, IMG_ROSEWATER, IMG_WHY_LIGHT, IMG_BRANDING, IMG_GRAPHIC, IMG_MULTIMEDIA, IMG_SOCIAL, IMG_WEBSITE } from "./assets/generated"
 
 const SERVICE_IMG: Record<string, string> = {
   "branding-rebranding": IMG_BRANDING,
@@ -168,6 +168,7 @@ function BlurImg({
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
+        decoding="async"
         onLoad={() => setLoaded(true)}
         className={cn(
           "h-full w-full object-cover transition duration-700 ease-out",
@@ -300,20 +301,15 @@ function Clientele({ lang, t }: { lang: Lang; t: T }) {
         {CLIENT_LOGOS.map((logo) => (
           <li
             key={logo.name}
-            className="rv group hover-lift flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-surface/60 px-4 py-5 dark:bg-white/5"
+            className="rv group hover-lift flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5"
           >
             <img
               src={logo.src}
               alt={`${logo.name} logo`}
               loading="lazy"
-              className={cn(
-                "h-14 w-full object-contain transition duration-300 group-hover:scale-105",
-                ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(logo.name)
-                  ? "rounded-xl p-1.5 dark:bg-white"
-                  : "dark:brightness-0 dark:invert",
-              )}
+className="h-14 w-full object-contain transition duration-300 group-hover:scale-105"
             />
-            <span className="text-center text-xs font-medium text-muted-foreground">{logo.name}</span>
+            <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
           </li>
         ))}
       </ul>
@@ -335,6 +331,12 @@ function Lightbox({
   onClose: () => void
   onNav: (i: number) => void
 }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    return () => prev?.focus?.()
+  }, [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
@@ -359,7 +361,7 @@ function Lightbox({
             {index + 1} / {items.length}
           </span>
         </p>
-        <button type="button" onClick={onClose} aria-label="Close" className="grid min-h-11 min-w-11 place-items-center rounded-full bg-white/10 transition hover:bg-white/20">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="grid min-h-11 min-w-11 place-items-center rounded-full bg-white/10 transition hover:bg-white/20">
           <X className="h-5 w-5" aria-hidden />
         </button>
       </div>
@@ -755,7 +757,6 @@ function ServicesPage({ lang, t }: { lang: Lang; t: T }) {
         crumb={lang === "ar" ? "خدماتنا" : "Our services"}
         title={lang === "ar" ? "نقدم خدمات بأفضل جودة." : "We provide the best quality services."}
         sub={t(UI.servicesSub)}
-        image={IMG_STUDIO} imageAlt={t(UI.nav.services)}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -846,7 +847,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
                 onClick={() => setLightbox(i)}
                 className="rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               >
-                <span className="block bg-surface p-3 dark:bg-white/5"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
+                <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
                 <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
               </button>
             ))}
@@ -905,13 +906,12 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         imageAlt="Branding work by Marketing in Pixels"
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
-        <div className="rv mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Portfolio categories">
+        <div className="rv mb-8 flex flex-wrap gap-2" role="group" aria-label="Portfolio categories">
           {cats.map((c) => (
             <button
               key={c.id}
               type="button"
-              role="tab"
-              aria-selected={cat === c.id}
+              aria-pressed={cat === c.id}
               onClick={() => setCat(c.id)}
               className={cn(
                 "min-h-11 rounded-full px-5 font-semibold transition",
@@ -937,11 +937,11 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
               {item.contain ? (
-                <span className="flex aspect-square items-center justify-center bg-surface/60 p-6 dark:bg-white/5">
-                  <img src={item.src} alt={item.name} loading="lazy" className={cn("max-h-full w-full object-contain transition duration-300 group-hover:scale-105", ["Diwi Honey", "Stroopwafel Cafe", "Muay Thai Battle Conquer"].includes(item.name) ? "rounded-2xl p-3 dark:bg-white" : "dark:brightness-0 dark:invert")} />
+                <span className="flex aspect-square items-center justify-center bg-white p-6">
+                  <img src={item.src} alt={item.name} loading="lazy" decoding="async" className="max-h-full w-full object-contain transition duration-300 group-hover:scale-105" />
                 </span>
               ) : (
-                <span className="block bg-surface p-3 dark:bg-white/5"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
+                <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
               <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
             </button>
@@ -985,7 +985,6 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
             ? "نصائح عملية من فريق يبني العلامات والمحتوى والحملات كل يوم."
             : "Practical advice from a team that builds brands, content and campaigns every day."
         }
-        image={IMG_BLOG} imageAlt={lang === "ar" ? "المدونة" : "Blog"}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-4 md:grid-cols-3">
@@ -1041,7 +1040,6 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
         crumb={lang === "ar" ? "تواصل معنا" : "Contact us"}
         title={t(UI.contactTitle)}
         sub={t(UI.contactSub)}
-        image={IMG_BLOG} imageAlt={t(UI.nav.contact)}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
@@ -1154,7 +1152,7 @@ function Testimonials({ lang }: { lang: Lang }) {
               dir={lang === "ar" ? "rtl" : "ltr"}
               className="flex w-[19rem] shrink-0 flex-col rounded-3xl border border-border bg-surface p-6 sm:w-[22rem]"
             >
-              <span className="flex gap-1 text-accent" aria-label="5 stars">
+              <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
                 ))}
@@ -1162,7 +1160,7 @@ function Testimonials({ lang }: { lang: Lang }) {
               <blockquote className="mt-4 flex-1 leading-relaxed">“{item.quote[lang]}”</blockquote>
               <figcaption className="mt-5 flex items-center gap-3">
                 {AVATARS[item.name] ? (
-                  <img src={AVATARS[item.name]} alt="" loading="lazy" className="h-11 w-11 rounded-2xl object-cover" />
+                  <img src={AVATARS[item.name]} alt="" loading="lazy" decoding="async" className="h-11 w-11 rounded-2xl object-cover" />
                 ) : (
                   <span aria-hidden className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 font-display font-bold text-accent">
                     {item.name.replace("Ms. ", "").charAt(0)}
@@ -1252,7 +1250,7 @@ function ContactForm({ lang }: { lang: Lang }) {
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">{t(UI.form.phone)}</span>
-          <input name="phone" type="tel" required maxLength={30} autoComplete="tel" className={inputCls} />
+          <input name="phone" type="tel" inputMode="tel" required maxLength={30} autoComplete="tel" className={inputCls} />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">{t(UI.form.service)}</span>
@@ -1326,6 +1324,18 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    const titles: Record<string, Record<Lang, string>> = {
+      "": { en: "Marketing in Pixels | Digital Marketing Agency in Abu Dhabi", ar: "Marketing in Pixels | وكالة تسويق رقمي في أبوظبي" },
+      about: { en: "About Us | Marketing in Pixels", ar: "من نحن | Marketing in Pixels" },
+      services: { en: "Our Services | Marketing in Pixels", ar: "خدماتنا | Marketing in Pixels" },
+      portfolio: { en: "Portfolios | Marketing in Pixels", ar: "أعمالنا | Marketing in Pixels" },
+      blog: { en: "Blog | Marketing in Pixels", ar: "المدونة | Marketing in Pixels" },
+      contact: { en: "Contact Us | Marketing in Pixels", ar: "تواصل معنا | Marketing in Pixels" },
+    }
+    document.title = (titles[route] ?? titles[""])[lang]
+  }, [route, lang])
+
+  useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"
     if (lang === "ar") void import("./fonts-ar.css")
@@ -1386,14 +1396,14 @@ export default function App() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+      <button type="button" onClick={() => document.getElementById("main")?.focus()} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:min-h-11 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
         {t(UI.skip)}
-      </a>
+      </button>
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" style={{ transform: `scaleX(${progress})` }} />
 
       <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-border bg-background/85 py-2 pe-2 ps-4 shadow-lg shadow-black/10 backdrop-blur-md">
-          <a href="#/" aria-label="Marketing in Pixels" className="shrink-0">
+          <a href="#/" aria-label="Marketing in Pixels" className="flex min-h-11 shrink-0 items-center">
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto sm:h-9" />
           </a>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -1405,7 +1415,7 @@ export default function App() {
                     aria-haspopup="true"
                     aria-current={isActive(r) ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
+                      "inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
                       isActive(r) ? "bg-brand/15 text-accent" : "text-muted-foreground",
                     )}
                   >
@@ -1448,7 +1458,7 @@ export default function App() {
                   href={r === "" ? "#/" : `#/${r}`}
                   aria-current={isActive(r) ? "page" : undefined}
                   className={cn(
-                    "nav-link rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
+                    "nav-link inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-foreground",
                     isActive(r) ? "bg-brand/15 text-accent" : "text-muted-foreground",
                   )}
                 >
@@ -1481,7 +1491,7 @@ export default function App() {
             ))}
             <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(UI.nav.services)}</p>
             {SERVICES.map((s) => (
-              <a key={s.slug} href={`#/services/${s.slug}`} className="block rounded-2xl px-4 py-2.5 text-muted-foreground transition hover:bg-surface hover:text-foreground">
+              <a key={s.slug} href={`#/services/${s.slug}`} className="flex min-h-11 items-center rounded-2xl px-4 py-2.5 text-muted-foreground transition hover:bg-surface hover:text-foreground">
                 {t(s.title)}
               </a>
             ))}
@@ -1489,7 +1499,7 @@ export default function App() {
         ) : null}
       </header>
 
-      <main id="main" key={route} className="hero-rv">
+      <main id="main" tabIndex={-1} key={route} className="hero-rv outline-none">
         {page}
       </main>
 
@@ -1508,7 +1518,7 @@ export default function App() {
             <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
               {navLinks.map(([r, label]) => (
                 <li key={r || "home"}>
-                  <a href={r === "" ? "#/" : `#/${r}`} className="inline-block py-1 transition hover:text-accent">{t(label)}</a>
+                  <a href={r === "" ? "#/" : `#/${r}`} className="flex min-h-11 items-center py-1 transition hover:text-accent">{t(label)}</a>
                 </li>
               ))}
             </ul>
@@ -1518,7 +1528,7 @@ export default function App() {
             <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <a href={`#/services/${s.slug}`} className="inline-block py-1 transition hover:text-accent">{t(s.title)}</a>
+                  <a href={`#/services/${s.slug}`} className="flex min-h-11 items-center py-1 transition hover:text-accent">{t(s.title)}</a>
                 </li>
               ))}
             </ul>
@@ -1528,7 +1538,7 @@ export default function App() {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden />{t(UI.location)}</li>
               <li>
-                <a href="tel:+971561633967" className="flex items-center gap-2 py-1 transition hover:text-accent">
+                <a href="tel:+971561633967" className="flex min-h-11 items-center gap-2 py-1 transition hover:text-accent">
                   <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                   <span dir="ltr">{WHATSAPP_DISPLAY}</span>
                 </a>
@@ -1540,7 +1550,7 @@ export default function App() {
                 </a>
               </li>
               <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-1 transition hover:text-accent">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 py-1 transition hover:text-accent">
                   <Camera className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                   <span dir="ltr">@marketinginpixels</span>
                 </a>
