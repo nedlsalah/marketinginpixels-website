@@ -237,13 +237,6 @@ function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
-      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--surface) 0%, var(--background) 100%)" }} />
-      <div aria-hidden className="absolute inset-0 opacity-45" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 0%, black 0%, transparent 65%)", WebkitMaskImage: "radial-gradient(circle at 50% 0%, black 0%, transparent 65%)" }} />
-      <div aria-hidden className="hero-glow pointer-events-none absolute -top-40 start-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full rtl:translate-x-1/2" />
-      <span aria-hidden className="pixel-drift absolute start-[10%] top-[38%] hidden h-3 w-3 bg-brand shadow-[0_0_22px_var(--glow)] sm:block" />
-      <span aria-hidden className="pixel-float absolute end-[12%] top-[30%] hidden h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)] sm:block" />
-      <span aria-hidden className="pixel-float absolute bottom-[24%] start-[18%] hidden h-2 w-2 bg-accent sm:block" />
-      <span aria-hidden className="pixel-drift absolute bottom-[30%] end-[18%] hidden h-3.5 w-3.5 bg-brand/70 shadow-[0_0_22px_var(--glow)] sm:block" />
       <div className="relative mx-auto max-w-3xl text-center">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -353,7 +346,7 @@ function Lightbox({
 
   const item = items[index]
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col bg-black/92 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={item.name}>
+    <div className="fixed inset-0 z-[200] flex h-[100dvh] flex-col bg-black/95 p-4" role="dialog" aria-modal="true" aria-label={item.name}>
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 py-2 text-white">
         <p className="font-display font-semibold">
           {item.name}
@@ -366,7 +359,7 @@ function Lightbox({
         </button>
       </div>
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
-        <img src={item.src} alt={item.name} className="max-h-[78svh] w-auto max-w-full rounded-2xl object-contain" />
+        <img src={item.src} alt={item.name} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full rounded-2xl bg-white object-contain p-4" />
         <button
           type="button"
           aria-label="Previous"
@@ -501,13 +494,8 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
   return (
     <>
       <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
-        <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(160deg, var(--background) 0%, var(--surface) 55%, var(--background) 100%)" }} />
-        <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
-        <span aria-hidden className="pixel-drift absolute start-[12%] top-[24%] h-3 w-3 bg-brand shadow-[0_0_22px_var(--glow)]" />
-        <span aria-hidden className="pixel-float absolute end-[14%] top-[30%] h-2.5 w-2.5 bg-accent shadow-[0_0_18px_var(--glow)]" />
-        <span aria-hidden className="pixel-float absolute bottom-[22%] start-[20%] h-2 w-2 bg-accent" />
-        <span aria-hidden className="pixel-drift absolute bottom-[28%] end-[20%] h-3.5 w-3.5 bg-brand/70 shadow-[0_0_22px_var(--glow)]" />
-        <div aria-hidden className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+          <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
+                <div aria-hidden className="hero-glow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
