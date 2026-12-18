@@ -906,7 +906,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" key={cat}>
-          {shown.map((item) => (
+          {shown.map((item, i) => (
             <div
               key={`${item.cat}-${item.name}`}
               className="hero-rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
