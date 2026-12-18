@@ -14,7 +14,7 @@
 }
 
 html{scroll-behavior:smooth} /* section anchor offset: scroll-mt-24 on Section (fixed nav is 68px tall); no html scroll-padding, the two would stack */
-html,body{overflow-x:clip}img{max-width:100%}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}img{max-width:100%}html{background:var(--background)}body{background:transparent;color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic","Geist",system-ui,sans-serif}
 ::selection{background:var(--brand);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
@@ -113,5 +113,5 @@ input,select,textarea{font:inherit}
 @media (max-width:1024px){.mq-track{animation:mq-scroll var(--mq-duration,30s) linear infinite!important}.hover-lift:hover,.why-point:hover{transform:none}}
 
 
-body::before{content:"";position:fixed;inset:-72px;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><rect x='30' y='30' width='12' height='12' rx='2' transform='rotate(45 36 36)' fill='%238b5cf6'/></svg>");background-size:72px 72px;opacity:.14;mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);animation:pattern-float 14s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-72px;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><rect x='30' y='30' width='12' height='12' rx='2' transform='rotate(45 36 36)' fill='%238b5cf6'/></svg>");background-size:72px 72px;opacity:.22;mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 35%,black 100%);animation:pattern-float 14s ease-in-out infinite alternate}
 @keyframes pattern-float{from{transform:translateY(0)}to{transform:translateY(-36px)}}
