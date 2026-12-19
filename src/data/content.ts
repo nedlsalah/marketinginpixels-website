@@ -332,7 +332,7 @@ export const UI = {
     en: "Hello Marketing in Pixels, I would like to talk about growing my business.",
     ar: "مرحباً Marketing in Pixels، أود التحدث عن تنمية عملي.",
   },
-  servicesTitle: { en: "We would love to help you with:", ar: "يسعدنا مساعدتك في:" },
+  servicesTitle: { en: "Everything your brand needs to be chosen.", ar: "كل ما تحتاجه علامتك لتُختار." },
   servicesSub: {
     en: "Six services, one team. Pick one, or let us build the whole system behind your growth.",
     ar: "ست خدمات وفريق واحد. اختر خدمة واحدة، أو دعنا نبني النظام الكامل خلف نموك.",
