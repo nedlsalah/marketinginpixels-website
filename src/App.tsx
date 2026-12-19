@@ -857,13 +857,11 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
 function ReelVideo({ src }: { src: string }) {
   const [playing, setPlaying] = useState(false)
   const ref = useRef<HTMLVideoElement>(null)
-  const timer = useRef<number | undefined>(undefined)
   useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
-  const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
   return (
-    <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={() => { window.clearTimeout(timer.current); if (ref.current?.muted) ref.current.pause() }}>
+    <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black">
       <video ref={ref} src={`${src}#t=0.1`} controls={playing} preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
-      {(!playing || ref.current?.muted) ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
+      {!playing ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
     </div>
   )
 }
