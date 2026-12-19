@@ -62,6 +62,7 @@ import {
   CLIENT_LOGOS,
   LOGO_PORTFOLIO,
 } from "./data/images"
+import { REEL_VIDEOS } from "./data/videos"
 import { ABOUT_STATS, ARTICLES, SERVICE_STATS } from "./data/pages"
 import { cn } from "./lib/utils"
 
@@ -856,14 +857,14 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   const cats = [
     { id: "all", label: { en: "All work", ar: "كل الأعمال" } },
     { id: "logos", label: { en: "Logo design", ar: "تصميم الشعار" } },
-    { id: "clients", label: { en: "Our clientele", ar: "عملاؤنا" } },
+    { id: "videos", label: { en: "Reels", ar: "ريلز" } },
   ] as const
   const [cat, setCat] = useState<(typeof cats)[number]["id"]>("all")
   const [lightbox, setLightbox] = useState<number | null>(null)
 
-  const items: (LightboxItem & { cat: string; contain?: boolean })[] = [
+  const items: (LightboxItem & { cat: string; contain?: boolean; video?: boolean })[] = [
     ...LOGO_PORTFOLIO.map((x) => ({ ...x, cat: "logos" })),
-    ...CLIENT_LOGOS.map((x) => ({ ...x, cat: "clients", contain: true })),
+    ...REEL_VIDEOS.map((src, i) => ({ name: `Reel ${i + 1}`, src, cat: "videos", video: true })),
   ]
   const unique = items.filter((x, i) => items.findIndex((y) => y.src === x.src) === i)
   const shown = cat === "all" ? unique : unique.filter((x) => x.cat === cat)
@@ -876,7 +877,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         sub={
           lang === "ar"
             ? "تصميم شعارات وهويات وعملاء نعمل معهم، من الموقع الحالي للشركة."
-            : "Logo design, identities and the clients we work with, from the company's current site."
+            : "Logo design, identities and our reels portfolio."
         }
         image={IMG_BRANDING}
         imageAlt="Branding work by Marketing in Pixels"
@@ -910,10 +911,8 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               className="hero-rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
-              {item.contain ? (
-                <span className="flex aspect-square items-center justify-center bg-white p-6">
-                  <img src={item.src} alt={item.name} loading="lazy" decoding="async" className="max-h-full w-full object-contain transition duration-300 group-hover:scale-105" />
-                </span>
+              {item.video ? (
+                <span className="block bg-black"><video src={item.src} controls preload="none" playsInline className="aspect-[9/16] w-full object-cover" /></span>
               ) : (
                 <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
