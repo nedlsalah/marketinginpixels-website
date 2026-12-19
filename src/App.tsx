@@ -62,7 +62,7 @@ import {
   CLIENT_LOGOS,
   LOGO_PORTFOLIO,
 } from "./data/images"
-import { REEL_VIDEOS } from "./data/videos"
+import { REEL_SECTIONS } from "./data/videos"
 import { ABOUT_STATS, ARTICLES, SERVICE_STATS } from "./data/pages"
 import { cn } from "./lib/utils"
 
@@ -857,14 +857,12 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   const cats = [
     { id: "all", label: { en: "All work", ar: "كل الأعمال" } },
     { id: "logos", label: { en: "Logo design", ar: "تصميم الشعار" } },
-    { id: "videos", label: { en: "Reels", ar: "ريلز" } },
   ] as const
   const [cat, setCat] = useState<(typeof cats)[number]["id"]>("all")
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   const items: (LightboxItem & { cat: string; contain?: boolean; video?: boolean })[] = [
     ...LOGO_PORTFOLIO.map((x) => ({ ...x, cat: "logos" })),
-    ...REEL_VIDEOS.map((src, i) => ({ name: `Reel ${i + 1}`, src, cat: "videos", video: true })),
   ]
   const unique = items.filter((x, i) => items.findIndex((y) => y.src === x.src) === i)
   const shown = cat === "all" ? unique : unique.filter((x) => x.cat === cat)
@@ -882,6 +880,19 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         image={IMG_BRANDING}
         imageAlt="Branding work by Marketing in Pixels"
       />
+      {REEL_SECTIONS.map((sec) => (
+        <section key={sec.title} className="mx-auto w-full max-w-6xl px-5 pb-14">
+          <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{sec.title}</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {sec.videos.map((src) => (
+              <div key={src} className="rv overflow-hidden rounded-3xl border border-border bg-black">
+                <video src={`${src}#t=0.1`} controls preload="metadata" playsInline className="aspect-[9/16] w-full object-cover" />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="rv mb-8 flex flex-wrap gap-2" role="group" aria-label="Portfolio categories">
           {cats.map((c) => (
