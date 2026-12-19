@@ -853,6 +853,21 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
   )
 }
 
+
+function ReelVideo({ src }: { src: string }) {
+  const [playing, setPlaying] = useState(false)
+  const ref = useRef<HTMLVideoElement>(null)
+  const timer = useRef<number | undefined>(undefined)
+  const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
+  const stop = () => { window.clearTimeout(timer.current); ref.current?.pause() }
+  return (
+    <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={stop}>
+      <video ref={ref} src={`${src}#t=0.1`} controls preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} className="aspect-[9/16] w-full object-cover" />
+      {!playing ? <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><span className="flex h-14 w-14 scale-90 items-center justify-center rounded-full bg-brand/90 text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-100">▶</span></span> : null}
+    </div>
+  )
+}
+
 function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   const cats = [
     { id: "all", label: { en: "All work", ar: "كل الأعمال" } },
@@ -885,10 +900,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
           <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{sec.title}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {sec.videos.map((src) => (
-              <div key={src} className="rv group relative overflow-hidden rounded-3xl border border-border bg-black">
-                <video src={`${src}#t=0.1`} controls preload="metadata" playsInline onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() })} className="aspect-[9/16] w-full object-cover" />
-                <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/90 text-2xl text-white shadow-lg shadow-[var(--glow)]">▶</span></span>
-              </div>
+              <ReelVideo key={src} src={src} />
             ))}
           </div>
         </section>
