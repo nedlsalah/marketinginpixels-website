@@ -864,7 +864,7 @@ function ReelVideo({ src }: { src: string }) {
   return (
     <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={stop}>
       <video ref={ref} src={`${src}#t=0.1`} controls preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
-      {!playing ? <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 opacity-100 transition-opacity duration-300"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-100">▶</span></span> : null}
+      {!playing ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
     </div>
   )
 }
