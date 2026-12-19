@@ -921,7 +921,6 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               ) : (
                 <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
-              <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
             </div>
           ))}
         </div>
