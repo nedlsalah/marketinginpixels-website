@@ -916,7 +916,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" key={cat}>
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" key={cat}>
           {shown.map((item, i) => (
             <div
               key={`${item.cat}-${item.name}`}
