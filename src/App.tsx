@@ -858,7 +858,7 @@ function ReelVideo({ src }: { src: string }) {
   const [playing, setPlaying] = useState(false)
   const ref = useRef<HTMLVideoElement>(null)
   const timer = useRef<number | undefined>(undefined)
-  useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "metadata"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
+  useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
   const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
   const stop = () => { window.clearTimeout(timer.current); ref.current?.pause() }
   return (
