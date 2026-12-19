@@ -85,7 +85,7 @@ export const SERVICE_STATS: Record<string, { value: number; suffix: string; labe
   ],
   "branding-rebranding": [
     { value: 100, suffix: "%", label: { en: "Customer satisfaction focus", ar: "تركيز على رضا العملاء" } },
-    { value: 21, suffix: "", label: { en: "Logo designs in portfolio", ar: "تصميم شعار في الأعمال" } },
+    { value: 8, suffix: "", label: { en: "Logo designs in portfolio", ar: "تصميم شعار في الأعمال" } },
     { value: 85, suffix: "+", label: { en: "Happy clients", ar: "عميل سعيد" } },
   ],
 }

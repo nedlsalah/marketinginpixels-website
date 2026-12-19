@@ -693,7 +693,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       <Section
-        title={lang === "ar" ? "حلول مصممة لاحتياجاتك الفريدة." : "Solutions tailored to your unique needs."}
+        title={lang === "ar" ? "مصمم حول عملك، ماشي قالب جاهز." : "Built around your business, not a template."}
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
@@ -706,7 +706,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </Section>
 
-      <Section title={lang === "ar" ? "رحلتنا." : "Our journey."}>
+      <Section title={lang === "ar" ? "نمو، سنة بعد سنة." : "Growth, year after year."}>
         <div className="mx-auto max-w-3xl">
           <ol className="relative space-y-8 border-s-2 border-border ps-8">
             {journey.map((j) => (
@@ -734,7 +734,7 @@ function ServicesPage({ lang, t }: { lang: Lang; t: T }) {
     <>
       <PageHero
         crumb={lang === "ar" ? "خدماتنا" : "Our services"}
-        title={lang === "ar" ? "نقدم خدمات بأفضل جودة." : "We provide the best quality services."}
+        title={lang === "ar" ? "كل ما تحتاجه علامتك لتنمو." : "Everything your brand needs to grow."}
         sub={t(UI.servicesSub)}
       />
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
@@ -817,7 +817,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
       </Section>
 
       {s.slug === "branding-rebranding" ? (
-        <Section title={lang === "ar" ? "أعمال تصميم الشعار." : "Our logo design portfolio."}>
+        <Section title={lang === "ar" ? "شعارات صُنعت لتبقى في الذاكرة." : "Logos built to be remembered."}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {LOGO_PORTFOLIO.slice(0, 8).map((item) => (
               <div
@@ -839,7 +839,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
         </Section>
       ) : null}
 
-      <Section title={lang === "ar" ? "خدمات أخرى." : "Explore other services."}>
+      <Section title={lang === "ar" ? "طرق أخرى لنمو علامتك." : "More ways we grow your brand."}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.filter((x) => x.slug !== s.slug)
             .slice(0, 3)
@@ -956,7 +956,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
     <>
       <PageHero
         crumb={lang === "ar" ? "المدونة" : "Blog"}
-        title={lang === "ar" ? "أفكار في التسويق والهوية والتصميم." : "Marketing, branding and design insights."}
+        title={lang === "ar" ? "أفكار تساعد العلامات على كسب الانتباه." : "Ideas that help brands win attention."}
         sub={
           lang === "ar"
             ? "نصائح عملية من فريق يبني العلامات والمحتوى والحملات كل يوم."
