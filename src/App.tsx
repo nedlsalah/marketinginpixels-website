@@ -858,11 +858,12 @@ function ReelVideo({ src }: { src: string }) {
   const [playing, setPlaying] = useState(false)
   const ref = useRef<HTMLVideoElement>(null)
   const timer = useRef<number | undefined>(undefined)
+  useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "metadata"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
   const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
   const stop = () => { window.clearTimeout(timer.current); ref.current?.pause() }
   return (
     <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={stop}>
-      <video ref={ref} src={`${src}#t=0.1`} controls preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} className="aspect-[9/16] w-full object-cover" />
+      <video ref={ref} src={`${src}#t=0.1`} controls preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
       {!playing ? <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><span className="flex h-14 w-14 scale-90 items-center justify-center rounded-full bg-brand/90 text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-100">▶</span></span> : null}
     </div>
   )
@@ -873,7 +874,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
     { id: "all", label: { en: "All work", ar: "كل الأعمال" } },
     { id: "logos", label: { en: "Logo design", ar: "تصميم الشعار" } },
   ] as const
-  const [cat, setCat] = useState<(typeof cats)[number]["id"]>("all")
+  const [cat] = useState<(typeof cats)[number]["id"]>("all")
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   const items: (LightboxItem & { cat: string; contain?: boolean; video?: boolean })[] = [
@@ -907,27 +908,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
       ))}
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
-        <div className="rv mb-8 flex flex-wrap gap-2" role="group" aria-label="Portfolio categories">
-          {cats.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={cat === c.id}
-              onClick={() => setCat(c.id)}
-              className={cn(
-                "min-h-11 rounded-full px-5 font-semibold transition",
-                cat === c.id
-                  ? "bg-brand text-white shadow-lg shadow-[var(--glow)]"
-                  : "border border-border bg-surface text-muted-foreground hover:border-brand hover:text-foreground",
-              )}
-            >
-              {t(c.label)}
-              <span className="ms-2 text-sm opacity-70" dir="ltr">
-                {c.id === "all" ? unique.length : unique.filter((x) => x.cat === c.id).length}
-              </span>
-            </button>
-          ))}
-        </div>
+        <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{lang === "ar" ? "تصميم الشعار" : "Logo design"}</h2>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" key={cat}>
           {shown.map((item, i) => (
             <div
