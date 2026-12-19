@@ -860,7 +860,6 @@ function ReelVideo({ src }: { src: string }) {
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
   const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
-  const stop = () => { window.clearTimeout(timer.current); ref.current?.pause() }
   return (
     <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={() => { window.clearTimeout(timer.current); if (ref.current?.muted) ref.current.pause() }}>
       <video ref={ref} src={`${src}#t=0.1`} controls={playing} preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
