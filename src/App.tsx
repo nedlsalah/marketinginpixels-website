@@ -887,11 +887,11 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
     <>
       <PageHero
         crumb={lang === "ar" ? "أعمالنا" : "Portfolios"}
-        title={lang === "ar" ? "ريلز وشعارات لعلامات حقيقية." : "Reels and logos for real brands."}
+        title={lang === "ar" ? "محتوى يوقف التمرير. شعارات تبقى في الذاكرة." : "Scroll-stopping reels. Logos people remember."}
         sub={
           lang === "ar"
-            ? "ريلز مرتبة حسب القطاع، ثم تصميم الشعارات."
-            : "Reels grouped by sector, followed by logo design."
+            ? "شاهد كيف نحوّل العلامات إلى محتوى يجذب الانتباه ويجلب العملاء."
+            : "See how we turn brands into content that gets noticed, remembered and chosen."
         }
         image={IMG_BRANDING}
         imageAlt="Branding work by Marketing in Pixels"
