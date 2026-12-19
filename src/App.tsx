@@ -1478,7 +1478,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#0b0814] text-white [&_.text-muted-foreground]:text-white/60">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:gap-10 md:py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto brightness-0 invert" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(UI.footerLine)}</p>
@@ -1489,30 +1489,30 @@ export default function App() {
           </div>
           <nav aria-label="Company">
             <p className="font-display font-bold">{lang === "ar" ? "الشركة" : "Company"}</p>
-            <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-0 text-sm text-muted-foreground">
               {navLinks.map(([r, label]) => (
                 <li key={r || "home"}>
-                  <a href={r === "" ? "#/" : `#/${r}`} className="flex min-h-11 items-center py-1 transition hover:text-accent">{t(label)}</a>
+                  <a href={r === "" ? "#/" : `#/${r}`} className="flex items-center py-2 transition hover:text-accent">{t(label)}</a>
                 </li>
               ))}
             </ul>
           </nav>
           <nav aria-label={t(UI.nav.services)}>
             <p className="font-display font-bold">{t(UI.nav.services)}</p>
-            <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-0 text-sm text-muted-foreground">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <a href={`#/services/${s.slug}`} className="flex min-h-11 items-center py-1 transition hover:text-accent">{t(s.title)}</a>
+                  <a href={`#/services/${s.slug}`} className="flex items-center py-2 transition hover:text-accent">{t(s.title)}</a>
                 </li>
               ))}
             </ul>
           </nav>
           <div>
             <p className="font-display font-bold">{t(UI.nav.contact)}</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-0 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden />{t(UI.location)}</li>
               <li>
-                <a href="tel:+971561633967" className="flex min-h-11 items-center gap-2 py-1 transition hover:text-accent">
+                <a href="tel:+971561633967" className="flex items-center gap-2 py-2 transition hover:text-accent">
                   <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                   <span dir="ltr">{WHATSAPP_DISPLAY}</span>
                 </a>
@@ -1524,7 +1524,7 @@ export default function App() {
                 </a>
               </li>
               <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 py-1 transition hover:text-accent">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-2 transition hover:text-accent">
                   <Camera className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                   <span dir="ltr">@marketinginpixels</span>
                 </a>
