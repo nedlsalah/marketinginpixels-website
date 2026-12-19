@@ -862,9 +862,9 @@ function ReelVideo({ src }: { src: string }) {
   const preview = () => { timer.current = window.setTimeout(() => { const v = ref.current; if (v && matchMedia("(hover: hover) and (pointer: fine)").matches) { v.muted = true; void v.play().catch(() => {}) } }, 250) }
   const stop = () => { window.clearTimeout(timer.current); ref.current?.pause() }
   return (
-    <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={stop}>
+    <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black" onPointerEnter={preview} onPointerLeave={() => { window.clearTimeout(timer.current); if (ref.current?.muted) ref.current.pause() }}>
       <video ref={ref} src={`${src}#t=0.1`} controls={playing} preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
-      {!playing ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
+      {(!playing || ref.current?.muted) ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
     </div>
   )
 }
