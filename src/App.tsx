@@ -885,8 +885,9 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
           <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{sec.title}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {sec.videos.map((src) => (
-              <div key={src} className="rv overflow-hidden rounded-3xl border border-border bg-black">
-                <video src={`${src}#t=0.1`} controls preload="metadata" playsInline className="aspect-[9/16] w-full object-cover" />
+              <div key={src} className="rv group relative overflow-hidden rounded-3xl border border-border bg-black">
+                <video src={`${src}#t=0.1`} controls preload="metadata" playsInline onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() })} className="aspect-[9/16] w-full object-cover" />
+                <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/90 text-2xl text-white shadow-lg shadow-[var(--glow)]">▶</span></span>
               </div>
             ))}
           </div>
