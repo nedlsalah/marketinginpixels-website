@@ -113,3 +113,4 @@ input,select,textarea{font:inherit}
 @media (max-width:1024px){.mq-track{animation:mq-scroll var(--mq-duration,30s) linear infinite!important}.hover-lift:hover,.why-point:hover{transform:none}}
 
 
+[dir="rtl"] h1, [dir="rtl"] h2 { line-height: 1.4 !important; letter-spacing: 0 !important; }
