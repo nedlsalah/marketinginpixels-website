@@ -38,7 +38,6 @@ const SERVICE_IMG: Record<string, string> = {
   "social-media-marketing": IMG_SOCIAL,
   "paid-advertising-services": IMG_ADS,
 }
-const ARTICLE_IMG = [IMG_BRANDING, IMG_SOCIAL, IMG_WEBSITE]
 import {
   BROCHURE_URL,
   CASES,
