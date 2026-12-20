@@ -965,7 +965,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
           {ARTICLES.map((a) => (
             <article key={a.slug} className="rv group hover-lift flex flex-col overflow-hidden rounded-3xl border border-border bg-surface">
               <a href={`#/blog/${a.slug}`} aria-label={t(a.title)}>
-                <BlurImg src={ARTICLE_IMG[ARTICLES.indexOf(a)]} alt={t(a.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
+                <BlurImg src={ARTICLE_IMG[ARTICLES.indexOf(a) % ARTICLE_IMG.length]} alt={t(a.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
               </a>
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="font-display text-xl font-bold leading-snug">
@@ -990,7 +990,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
   const a = ARTICLES.find((x) => x.slug === slug) ?? ARTICLES[0]
   return (
     <>
-      <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={ARTICLE_IMG[ARTICLES.indexOf(a)]} imageAlt={t(a.title)} />
+      <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={ARTICLE_IMG[ARTICLES.indexOf(a) % ARTICLE_IMG.length]} imageAlt={t(a.title)} />
       <article className="mx-auto w-full max-w-3xl px-5 pb-14 sm:pb-20" dir="ltr">
         {a.body.map((para, i) => (
           <p key={i} className={cn("rv leading-relaxed text-muted-foreground", i === 0 ? "text-lg text-foreground" : "mt-5")}>
