@@ -1,5 +1,5 @@
 import type { Lang } from "./content"
-import { SERVICE_IMAGES } from "./images"
+import { IMG_BRANDING, IMG_SOCIAL, IMG_WEBSITE } from "../assets/generated"
 
 // Draft starter articles written for this rebuild (the current blog has no
 // posts). Salah/company to approve or replace before launch.
@@ -15,7 +15,7 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: "branding-mistakes",
-    image: SERVICE_IMAGES["branding-rebranding"],
+    image: IMG_BRANDING,
     title: {
       en: "5 branding mistakes that make a good business look small",
       ar: "5 أخطاء في الهوية تجعل عملاً جيداً يبدو صغيراً",
@@ -41,7 +41,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "social-media-system",
-    image: SERVICE_IMAGES["social-media-marketing"],
+    image: IMG_SOCIAL,
     title: {
       en: "Posting every day is not a strategy. A system is.",
       ar: "النشر كل يوم ليس استراتيجية. النظام هو الاستراتيجية.",
@@ -67,7 +67,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "website-speed-seo",
-    image: SERVICE_IMAGES["website-development-seo"],
+    image: IMG_WEBSITE,
     title: {
       en: "Your website is slow, and Google noticed before your customers did",
       ar: "موقعك بطيء، وجوجل لاحظ قبل عملائك",
