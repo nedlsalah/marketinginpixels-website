@@ -991,7 +991,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
   return (
     <>
       <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={ARTICLE_IMG[ARTICLES.indexOf(a) % ARTICLE_IMG.length]} imageAlt={t(a.title)} />
-      <article className="mx-auto w-full max-w-3xl px-5 pb-14 sm:pb-20" dir="ltr">
+      <article className="mx-auto w-full max-w-3xl px-5 pb-14 text-start sm:pb-20" dir={lang === "ar" ? "rtl" : "ltr"}>
         {(lang === "ar" ? a.bodyAr : a.body).map((para, i) => (
           <p key={i} className={cn("rv leading-relaxed text-muted-foreground", i === 0 ? "text-lg text-foreground" : "mt-5")}>
             {para}
