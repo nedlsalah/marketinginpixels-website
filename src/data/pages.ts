@@ -91,6 +91,16 @@ export const ARTICLES: Article[] = [
       "عامل موقعك بحال أحسن بائع عندك: متاح دائماً، سريع الجواب، وواضح في الخطوة الجاية.",
     ],
   },
+
+
+  {
+  slug: "new-article",
+  image: "/marketinginpixels-website/blog/b1.webp",
+  title: { en: "Your title here", ar: "عنوانك هنا" },
+  excerpt: { en: "Short summary here.", ar: "ملخص قصير هنا." },
+  body: ["First paragraph.", "Second paragraph."],
+  bodyAr: ["الفقرة الأولى.", "الفقرة الثانية."],
+},
 ]
 
 export const ABOUT_STATS: { value: number; suffix: string; label: Record<Lang, string> }[] = [
