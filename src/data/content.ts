@@ -30,7 +30,7 @@ export const SERVICES: Service[] = [
   {
     slug: "branding-rebranding",
     icon: "branding",
-    title: { en: "1.Branding & Rebranding", ar: "الهوية البصرية وإعادة التموضع" },
+    title: { en: "Branding & Rebranding", ar: "الهوية البصرية وإعادة التموضع" },
     headline: { en: "Build a brand that stands out.", ar: "ابنِ علامة تبرز بين المنافسين." },
     desc: {
       en: "Brand identities that look right and connect with the people you want to reach, built with purpose and kept consistent everywhere.",
