@@ -93,17 +93,33 @@ export const ARTICLES: Article[] = [
   },
 
 {
-  slug: "content-that-sells",
+  slug: "content-marketing-abu-dhabi-guide",
   image: "/marketinginpixels-website/blog/b1.webp",
-  title: { en: "Content that sells, not just content that posts", ar: "محتوى يبيع، ماشي غير محتوى ينشر" },
-  excerpt: { en: "Most brands post every day and still get no enquiries. The difference is content built around an offer.", ar: "أغلب العلامات تنشر كل يوم وبلا استفسارات. الفرق هو محتوى مبني حول عرض واضح." },
+  title: {
+    en: "Content Marketing in Abu Dhabi: A Practical Guide for Businesses That Want Enquiries",
+    ar: "التسويق بالمحتوى في أبوظبي: دليل عملي للأعمال التي تريد الاستفسارات",
+  },
+  excerpt: {
+    en: "Posting every day is not a strategy. Here is how Abu Dhabi businesses turn content into enquiries with clear offers, proof and a simple system.",
+    ar: "النشر كل يوم ليس استراتيجية. إليك كيف تحول أعمال أبوظبي المحتوى إلى استفسارات بعروض واضحة ودليل ونظام بسيط.",
+  },
   body: [
-    "Posting is easy. Selling with content is a system: one clear offer, proof it works, and a next step the reader cannot miss.",
-    "Start with the problem your customer already feels, show the result, then invite them to message you. Every post should do one of those three jobs.",
+    "Many businesses in Abu Dhabi post on Instagram every day and still receive few enquiries. The problem is rarely effort. It is that the content has no job. A post that only looks good does not tell the reader what you sell, why they should trust you, or what to do next.",
+    "Content marketing works when every piece has one clear purpose. Teach something useful, prove a result, show the product in real life, or invite the reader to message you. If a post does none of those four jobs, it is decoration, not marketing.",
+    "Start with your offer. Write one sentence that says who you help, what result you deliver, and how to start. Every caption, reel and article should point back to that sentence. Clarity beats creativity when a customer is deciding between you and a competitor.",
+    "Next, build proof. Client results, before and after work, testimonials and real numbers make your promise believable. In Abu Dhabi, where many buyers compare several agencies and suppliers, proof is often the difference between a message and silence.",
+    "Then make the next step impossible to miss. A WhatsApp button, a simple message prompt, or a short form with three fields will convert more than a long contact page. People act when the step is small and clear.",
+    "Finally, measure what matters. Likes are weak. Saves, shares, profile visits, messages and sales tell you what to make more of. Review your content monthly, double down on what brought enquiries, and stop what only brought views.",
+    "At Marketing in Pixels, we build content systems for brands in Abu Dhabi and across the UAE: branding, social media, reels, websites and paid advertising working together. If your content looks busy but your inbox is quiet, message us and we will show you where the system is leaking.",
   ],
   bodyAr: [
-    "النشر ساهل. البيع بالمحتوى نظام: عرض واضح، دليل أنه خدام، وخطوة جاية ما يمكنش تفوت القارئ.",
-    "بدا بالمشكل اللي العميل حاس بيه، وريه النتيجة، من بعد دعوه يراسلك. كل منشور خاصو يدير وحدة من هاد الخدمات الثلاثة.",
+    "بزاف الأعمال في أبوظبي كتنشر في إنستغرام كل يوم وباقي الاستفسارات قليلة. المشكل نادراً هو الجهد، المشكل هو أن المحتوى ما عندوش خدمة واضحة. منشور شكله زوين ما كيقولش للقارئ شنو كتبيع، علاش يثق فيك، أو شنو يدير من بعد.",
+    "التسويق بالمحتوى كيخدم ملي كل قطعة عندها هدف واحد واضح: تعلم شي حاجة مفيدة، تثبت نتيجة، تعرض المنتج في الحياة الحقيقية، أو تدعو القارئ يراسلك. إلا ما دار المنشور حتى وحدة من هاد الخدمات الأربعة، فهو زينة ماشي تسويق.",
+    "بدا بالعرض ديالك. كتب جملة وحدة كتقول شكون كتعاون، شنو النتيجة اللي كتوصل، وكيفاش يبدا العميل. كل كابشن وريل ومقال خاصو يرجع لهاد الجملة. الوضوح كيربح الإبداع ملي العميل كيختار بينك وبين منافس.",
+    "من بعد، بني الدليل. نتائج العملاء، قبل وبعد، الشهادات والأرقام الحقيقية كتخلي وعدك قابل للتصديق. في أبوظبي، فين بزاف المشترين كيقارنو بين وكالات وموردين، الدليل غالباً هو الفرق بين رسالة وصمت.",
+    "ثم خلي الخطوة الجاية مستحيل تفوت. زر واتساب، دعوة بسيطة للرسائل، أو نموذج قصير بثلاثة خانات غادي يحول أكثر من صفحة اتصال طويلة. الناس كيتحركو ملي الخطوة صغيرة وواضحة.",
+    "أخيراً، قيس ما يهم. الإعجاب ضعيف. الحفظ والمشاركة وزيارات الملف والرسائل والمبيعات كتقول ليك شنو تصاوب أكثر. راجع محتواك شهرياً، ضاعف ما جاب الاستفسارات، ووقف ما جاب غير المشاهدات.",
+    "في Marketing in Pixels، كنبنيو أنظمة محتوى لعلامات في أبوظبي وعبر الإمارات: الهوية، السوشيال ميديا، الريلز، المواقع والإعلانات المدفوعة خدامين مجموعين. إلا كان محتواك مشغول وصندوق رسائلك ساكت، راسلنا وغادي نوريك فين النظام كيسرب.",
   ],
 },
 ]
