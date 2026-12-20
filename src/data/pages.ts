@@ -92,14 +92,19 @@ export const ARTICLES: Article[] = [
     ],
   },
 
-
-  {
-  slug: "new-article",
+{
+  slug: "content-that-sells",
   image: "/marketinginpixels-website/blog/b1.webp",
-  title: { en: "Your title here", ar: "عنوانك هنا" },
-  excerpt: { en: "Short summary here.", ar: "ملخص قصير هنا." },
-  body: ["First paragraph.", "Second paragraph."],
-  bodyAr: ["الفقرة الأولى.", "الفقرة الثانية."],
+  title: { en: "Content that sells, not just content that posts", ar: "محتوى يبيع، ماشي غير محتوى ينشر" },
+  excerpt: { en: "Most brands post every day and still get no enquiries. The difference is content built around an offer.", ar: "أغلب العلامات تنشر كل يوم وبلا استفسارات. الفرق هو محتوى مبني حول عرض واضح." },
+  body: [
+    "Posting is easy. Selling with content is a system: one clear offer, proof it works, and a next step the reader cannot miss.",
+    "Start with the problem your customer already feels, show the result, then invite them to message you. Every post should do one of those three jobs.",
+  ],
+  bodyAr: [
+    "النشر ساهل. البيع بالمحتوى نظام: عرض واضح، دليل أنه خدام، وخطوة جاية ما يمكنش تفوت القارئ.",
+    "بدا بالمشكل اللي العميل حاس بيه، وريه النتيجة، من بعد دعوه يراسلك. كل منشور خاصو يدير وحدة من هاد الخدمات الثلاثة.",
+  ],
 },
 ]
 
