@@ -9,6 +9,7 @@ export type Article = {
   title: Record<Lang, string>
   excerpt: Record<Lang, string>
   body: string[]
+  bodyAr: string[]
 }
 
 export const ARTICLES: Article[] = [
@@ -30,6 +31,13 @@ export const ARTICLES: Article[] = [
       "The third is inconsistency across touchpoints. The menu says one thing, the Instagram another, the website a third. Customers notice, even if they cannot name what feels off. Brand guidelines exist to stop that drift, and they only work when the whole team actually uses them.",
       "Fix the system before you fix the pieces. Define who you serve, what you promise and how you look and sound, then rebuild the pieces inside that system. That is the difference between a logo and a brand.",
     ],
+    bodyAr: [
+      "معظم الأعمال ما عندهاش مشكل جودة، عندها مشكل وضوح. العميل كيشوف اللوغو وإنستغرام والتغليف والموقع، وكل واحد كيحكي قصة مختلفة شوية. هاد عدم الاتساق كيبان خطر، والخطر كيخلي الناس يختارو اللي باين أكثر أماناً.",
+      "الخطأ الأول هو تصميم لوغو قبل تعريف العلامة. اللوغو غير جزء من نظام هوية: الألوان والخطوط والصور ونبرة الصوت خاصهم يخدمو مجموعين.",
+      "الخطأ الثاني هو نسخ المنافسين. إلا كان كلشي كيستعمل نفس الألوان ونفس الوعود، غادي تتنسى. التميز ماشي الصراخ، هو أنك تتعرف في ثانية وحدة.",
+      "الخطأ الثالث هو عدم الاتساق بين نقاط التواصل. القائمة كتقول حاجة، وإنستغرام حاجة أخرى، والموقع حاجة ثالثة. العملاء كيلاحظو.",
+      "صلح النظام قبل ما تصلح القطع. حدد شكون كتخدم، شنو كتوعد، وكيفاش كتبان وكتهضر، من بعد عاود بناء القطع داخل هاد النظام.",
+    ],
   },
   {
     slug: "social-media-system",
@@ -49,6 +57,13 @@ export const ARTICLES: Article[] = [
       "Finally, reporting closes the loop. Reach and likes are weak signals. Saves, shares, profile visits, messages and sales tell you what to make more of. Review monthly, double down on what worked, cut what did not.",
       "Post less randomly and more deliberately. A system turns social media from a daily chore into a growth channel you can measure.",
     ],
+    bodyAr: [
+      "بزاف العلامات كتنشر كل يوم والنتائج ثابتة. المشكل نادراً هو الجهد، هو أن كل منشور كيخترع في نفس النهار بلا علاقة بعرض أو هدف قابل للقياس.",
+      "نظام المحتوى كيبدا بركائز: ثلاثة حتى خمسة مواضيع تقدر علامتك تملكها ومرتبطة بما تبيع. كل منشور عندو خدمة: يعلم، يثبت، يعرض المنتج، أو يحول.",
+      "من بعد كيجي تقويم مبني مسبقاً، ماشي نهار بنهار. التصميم والنص والفيديو كيتصاوبو على دفعات بالإنجليزية والعربية.",
+      "أخيراً، التقارير كتسد الحلقة. الحفظ والمشاركة وزيارات الملف والرسائل والمبيعات كتقول ليك شنو تصاوب أكثر.",
+      "انشر أقل بعشوائية وأكثر بقصد. النظام كيحول السوشيال ميديا من مهمة يومية لقناة نمو تقدر تقيسها.",
+    ],
   },
   {
     slug: "website-speed-seo",
@@ -68,10 +83,17 @@ export const ARTICLES: Article[] = [
       "Speed alone is not SEO. Titles, headings, internal links and genuinely useful content decide relevance. But a fast, clear, mobile-first site gives that content a fair chance to rank and convert.",
       "Treat your website like your best salesperson: available always, quick to answer, and clear about the next step. If it loads slowly, it is none of those.",
     ],
+    bodyAr: [
+      "زائر من إعلان كيعطي صفحتك ثواني قليلة. إلا كان البطل باقي كيتحمل، مشى، وخلصتي على ديك النقرة.",
+      "محركات البحث كتقيس نفس الشيء. مؤشرات الويب الأساسية وسهولة الموبايل والبنية النظيفة كتأثر على ظهور موقعك.",
+      "الأسباب عادية: صور كبيرة، قوالب ثقيلة، إضافات وسكريبتات كثيرة. الحلول عملية: ضغط الوسائط وتحميل ما تحتاجه الصفحة فقط.",
+      "السرعة بوحدها ماشي SEO. العناوين والروابط الداخلية والمحتوى المفيد كيقررو الصلة، ولكن موقع سريع وواضح كيعطي المحتوى فرصة عادلة.",
+      "عامل موقعك بحال أحسن بائع عندك: متاح دائماً، سريع الجواب، وواضح في الخطوة الجاية.",
+    ],
   },
 
    {
-    slug: "website-speed-seo",
+    slug: "website-speed-seo-benefits",
     image: SERVICE_IMAGES["website-development-seo"],
     title: {
       en: "Your website is slow, and Google noticed before your customers did",
@@ -87,6 +109,13 @@ export const ARTICLES: Article[] = [
       "The usual causes are boring: oversized images, heavy themes, too many plugins and scripts loading before the content. The fixes are equally practical. Compress and resize media, load only what the page needs, and build on a lean stack.",
       "Speed alone is not SEO. Titles, headings, internal links and genuinely useful content decide relevance. But a fast, clear, mobile-first site gives that content a fair chance to rank and convert.",
       "Treat your website like your best salesperson: available always, quick to answer, and clear about the next step. If it loads slowly, it is none of those.",
+    ],
+    bodyAr: [
+      "زائر من إعلان كيعطي صفحتك ثواني قليلة. إلا كان البطل باقي كيتحمل، مشى، وخلصتي على ديك النقرة.",
+      "محركات البحث كتقيس نفس الشيء. مؤشرات الويب الأساسية وسهولة الموبايل والبنية النظيفة كتأثر على ظهور موقعك.",
+      "الأسباب عادية: صور كبيرة، قوالب ثقيلة، إضافات وسكريبتات كثيرة. الحلول عملية: ضغط الوسائط وتحميل ما تحتاجه الصفحة فقط.",
+      "السرعة بوحدها ماشي SEO. العناوين والروابط الداخلية والمحتوى المفيد كيقررو الصلة، ولكن موقع سريع وواضح كيعطي المحتوى فرصة عادلة.",
+      "عامل موقعك بحال أحسن بائع عندك: متاح دائماً، سريع الجواب، وواضح في الخطوة الجاية.",
     ],
   },
 
