@@ -69,6 +69,29 @@ export const ARTICLES: Article[] = [
       "Treat your website like your best salesperson: available always, quick to answer, and clear about the next step. If it loads slowly, it is none of those.",
     ],
   },
+
+   {
+    slug: "website-speed-seo",
+    image: SERVICE_IMAGES["website-development-seo"],
+    title: {
+      en: "Your website is slow, and Google noticed before your customers did",
+      ar: "موقعك بطيء، وجوجل لاحظ قبل عملائك",
+    },
+    excerpt: {
+      en: "Speed is not a technical detail. It decides whether visitors stay, whether ads convert and whether search sends you traffic at all.",
+      ar: "السرعة ليست تفصيلاً تقنياً. إنها تقرر بقاء الزوار وتحويل الإعلانات ووصول زيارات البحث إليك.",
+    },
+    body: [
+      "A visitor from an ad gives your page a few seconds. If the hero is still loading, they are gone, and you paid for that click. Slow pages quietly tax every campaign you run.",
+      "Search engines measure the same thing. Core Web Vitals, mobile usability and clean structure all feed into whether your site is shown for the searches your customers actually make.",
+      "The usual causes are boring: oversized images, heavy themes, too many plugins and scripts loading before the content. The fixes are equally practical. Compress and resize media, load only what the page needs, and build on a lean stack.",
+      "Speed alone is not SEO. Titles, headings, internal links and genuinely useful content decide relevance. But a fast, clear, mobile-first site gives that content a fair chance to rank and convert.",
+      "Treat your website like your best salesperson: available always, quick to answer, and clear about the next step. If it loads slowly, it is none of those.",
+    ],
+  },
+
+
+  
 ]
 
 export const ABOUT_STATS: { value: number; suffix: string; label: Record<Lang, string> }[] = [
